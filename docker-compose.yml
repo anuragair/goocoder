@@ -1,0 +1,75 @@
+version: '3.9'
+
+services:
+  # --- MongoDB ---
+  mongo:
+    image: mongo:7
+    container_name: repobrain-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: repobrain
+      MONGO_INITDB_ROOT_PASSWORD: repobrain_dev
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # --- Redis (BullMQ) ---
+  redis:
+    image: redis:7-alpine
+    container_name: repobrain-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # --- Express API Server ---
+  server:
+    build:
+      context: ./packages/server
+      dockerfile: Dockerfile
+    container_name: repobrain-server
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      - MONGODB_URI=mongodb://repobrain:repobrain_dev@mongo:27017/repobrain?authSource=admin
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./packages/server/src:/app/src
+
+  # --- React Client ---
+  client:
+    build:
+      context: ./packages/client
+      dockerfile: Dockerfile
+    container_name: repobrain-client
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./packages/client/src:/app/src
+    environment:
+      - VITE_API_URL=http://localhost:5000/api
+
+volumes:
+  mongo-data:
+  redis-data:

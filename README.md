@@ -8,7 +8,7 @@ RepoBrain ingests your repositories, infrastructure files, and commit history �
 
 - **🔗 GitHub Integration** — Connect repos via URL, automatic file tree traversal
 - **🧩 Smart Code Chunking** — AST-based extraction of functions, classes, and methods
-- **🏗️ Infrastructure Awareness** — Parses Dockerfiles, K8s manifests, Nginx configs
+- **🏗️ Infrastructure Awareness** — Parses Dockerfiles, K8s manifests, Nginx configs 
 - **🤖 AI-Powered Q&A** — RAG pipeline with Gemini embeddings + Gemini 2.5 Flash
 - **🔍 Vector Search** — MongoDB Atlas Vector Search for semantic code discovery
 - **📊 Dashboard** — Beautiful dark-mode UI with real-time ingestion progress

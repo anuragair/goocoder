@@ -1,0 +1,2866 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "repobrain",
+    "languages": [
+      "config",
+      "css",
+      "dockerfile",
+      "html",
+      "javascript",
+      "json",
+      "markdown",
+      "unknown",
+      "yaml"
+    ],
+    "frameworks": [
+      "Docker",
+      "Docker Compose",
+      "Express",
+      "Mongoose",
+      "React",
+      "Tailwind CSS",
+      "Vite"
+    ],
+    "description": "AI-powered developer onboarding platform for repository ingestion, code intelligence, semantic search, and RAG-based Q&A.",
+    "analyzedAt": "2026-06-01T04:50:04.941Z",
+    "gitCommitHash": "5ea9ae4ad0f637c7d4bd1b8b16b3012c40313efa"
+  },
+  "nodes": [
+    {
+      "id": "file:packages/client/src/App.jsx",
+      "type": "file",
+      "name": "App.jsx",
+      "filePath": "packages/client/src/App.jsx",
+      "summary": "Top-level React routing component that wires protected and public routes into the dashboard shell.",
+      "tags": [
+        "entry-point",
+        "integration",
+        "javascript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/client/src/App.jsx:ProtectedRoute",
+      "type": "function",
+      "name": "ProtectedRoute",
+      "filePath": "packages/client/src/App.jsx",
+      "lineRange": [
+        12,
+        28
+      ],
+      "summary": "React component or exported unit named ProtectedRoute defined in App.jsx.",
+      "tags": [
+        "internal",
+        "component",
+        "module-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:packages/client/src/App.jsx:PublicRoute",
+      "type": "function",
+      "name": "PublicRoute",
+      "filePath": "packages/client/src/App.jsx",
+      "lineRange": [
+        30,
+        46
+      ],
+      "summary": "React component or exported unit named PublicRoute defined in App.jsx.",
+      "tags": [
+        "internal",
+        "component",
+        "module-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:packages/client/src/App.jsx:App",
+      "type": "function",
+      "name": "App",
+      "filePath": "packages/client/src/App.jsx",
+      "lineRange": [
+        48,
+        87
+      ],
+      "summary": "React component or exported unit named App defined in App.jsx.",
+      "tags": [
+        "exported",
+        "component",
+        "module-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/client/src/components/layout/DashboardLayout.jsx",
+      "type": "file",
+      "name": "DashboardLayout.jsx",
+      "filePath": "packages/client/src/components/layout/DashboardLayout.jsx",
+      "summary": "React layout component for dashboard navigation and page framing.",
+      "tags": [
+        "component",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:packages/client/src/components/layout/DashboardLayout.jsx:DashboardLayout",
+      "type": "function",
+      "name": "DashboardLayout",
+      "filePath": "packages/client/src/components/layout/DashboardLayout.jsx",
+      "lineRange": [
+        4,
+        14
+      ],
+      "summary": "React component or exported unit named DashboardLayout defined in DashboardLayout.jsx.",
+      "tags": [
+        "exported",
+        "component",
+        "module-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/client/src/components/layout/Header.jsx",
+      "type": "file",
+      "name": "Header.jsx",
+      "filePath": "packages/client/src/components/layout/Header.jsx",
+      "summary": "React layout component for dashboard navigation and page framing.",
+      "tags": [
+        "component",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:packages/client/src/components/layout/Header.jsx:Header",
+      "type": "function",
+      "name": "Header",
+      "filePath": "packages/client/src/components/layout/Header.jsx",
+      "lineRange": [
+        4,
+        54
+      ],
+      "summary": "React component or exported unit named Header defined in Header.jsx.",
+      "tags": [
+        "exported",
+        "component",
+        "complex-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/client/src/components/layout/Sidebar.jsx",
+      "type": "file",
+      "name": "Sidebar.jsx",
+      "filePath": "packages/client/src/components/layout/Sidebar.jsx",
+      "summary": "React layout component for dashboard navigation and page framing.",
+      "tags": [
+        "component",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/client/src/components/layout/Sidebar.jsx:Sidebar",
+      "type": "function",
+      "name": "Sidebar",
+      "filePath": "packages/client/src/components/layout/Sidebar.jsx",
+      "lineRange": [
+        22,
+        119
+      ],
+      "summary": "React component or exported unit named Sidebar defined in Sidebar.jsx.",
+      "tags": [
+        "exported",
+        "component",
+        "complex-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:packages/client/src/components/ui/Badge.jsx",
+      "type": "file",
+      "name": "Badge.jsx",
+      "filePath": "packages/client/src/components/ui/Badge.jsx",
+      "summary": "Reusable React UI component for badge presentation.",
+      "tags": [
+        "component",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:packages/client/src/components/ui/Badge.jsx:Badge",
+      "type": "function",
+      "name": "Badge",
+      "filePath": "packages/client/src/components/ui/Badge.jsx",
+      "lineRange": [
+        10,
+        34
+      ],
+      "summary": "React component or exported unit named Badge defined in Badge.jsx.",
+      "tags": [
+        "exported",
+        "component",
+        "module-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/client/src/components/ui/Button.jsx",
+      "type": "file",
+      "name": "Button.jsx",
+      "filePath": "packages/client/src/components/ui/Button.jsx",
+      "summary": "Reusable React UI component for button presentation.",
+      "tags": [
+        "component",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/client/src/components/ui/Input.jsx",
+      "type": "file",
+      "name": "Input.jsx",
+      "filePath": "packages/client/src/components/ui/Input.jsx",
+      "summary": "Reusable React UI component for input presentation.",
+      "tags": [
+        "component",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/client/src/components/ui/LoadingSpinner.jsx",
+      "type": "file",
+      "name": "LoadingSpinner.jsx",
+      "filePath": "packages/client/src/components/ui/LoadingSpinner.jsx",
+      "summary": "Reusable React UI component for loadingspinner presentation.",
+      "tags": [
+        "component",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:packages/client/src/components/ui/LoadingSpinner.jsx:LoadingSpinner",
+      "type": "function",
+      "name": "LoadingSpinner",
+      "filePath": "packages/client/src/components/ui/LoadingSpinner.jsx",
+      "lineRange": [
+        1,
+        20
+      ],
+      "summary": "React component or exported unit named LoadingSpinner defined in LoadingSpinner.jsx.",
+      "tags": [
+        "exported",
+        "component",
+        "module-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/client/src/components/ui/Modal.jsx",
+      "type": "file",
+      "name": "Modal.jsx",
+      "filePath": "packages/client/src/components/ui/Modal.jsx",
+      "summary": "Reusable React UI component for modal presentation.",
+      "tags": [
+        "component",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/client/src/components/ui/Modal.jsx:Modal",
+      "type": "function",
+      "name": "Modal",
+      "filePath": "packages/client/src/components/ui/Modal.jsx",
+      "lineRange": [
+        4,
+        64
+      ],
+      "summary": "React component or exported unit named Modal defined in Modal.jsx.",
+      "tags": [
+        "exported",
+        "component",
+        "complex-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/client/src/context/AuthContext.jsx",
+      "type": "file",
+      "name": "AuthContext.jsx",
+      "filePath": "packages/client/src/context/AuthContext.jsx",
+      "summary": "React context provider and hook for authentication state and session management.",
+      "tags": [
+        "state-management",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/client/src/context/AuthContext.jsx:AuthProvider",
+      "type": "function",
+      "name": "AuthProvider",
+      "filePath": "packages/client/src/context/AuthContext.jsx",
+      "lineRange": [
+        6,
+        74
+      ],
+      "summary": "React component or exported unit named AuthProvider defined in AuthContext.jsx.",
+      "tags": [
+        "exported",
+        "component",
+        "complex-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/client/src/context/AuthContext.jsx:useAuth",
+      "type": "function",
+      "name": "useAuth",
+      "filePath": "packages/client/src/context/AuthContext.jsx",
+      "lineRange": [
+        76,
+        82
+      ],
+      "summary": "Custom hook useAuth encapsulating reusable stateful behavior.",
+      "tags": [
+        "exported",
+        "hook",
+        "module-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/client/src/hooks/useChat.js",
+      "type": "file",
+      "name": "useChat.js",
+      "filePath": "packages/client/src/hooks/useChat.js",
+      "summary": "Custom React hook encapsulating chat state, message submission, and query history behavior.",
+      "tags": [
+        "hook",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/client/src/hooks/useChat.js:useChat",
+      "type": "function",
+      "name": "useChat",
+      "filePath": "packages/client/src/hooks/useChat.js",
+      "lineRange": [
+        4,
+        61
+      ],
+      "summary": "Custom hook useChat encapsulating reusable stateful behavior.",
+      "tags": [
+        "exported",
+        "hook",
+        "complex-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/client/src/lib/api.js",
+      "type": "file",
+      "name": "api.js",
+      "filePath": "packages/client/src/lib/api.js",
+      "summary": "Axios API client setup with authenticated request helpers for the frontend.",
+      "tags": [
+        "utility",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/client/src/lib/utils.js",
+      "type": "file",
+      "name": "utils.js",
+      "filePath": "packages/client/src/lib/utils.js",
+      "summary": "Frontend utility helpers for formatting, class names, repository language colors, and status labels.",
+      "tags": [
+        "utility",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/client/src/lib/utils.js:timeAgo",
+      "type": "function",
+      "name": "timeAgo",
+      "filePath": "packages/client/src/lib/utils.js",
+      "lineRange": [
+        4,
+        25
+      ],
+      "summary": "Function timeAgo implements part of the utils.js module behavior.",
+      "tags": [
+        "exported",
+        "function",
+        "module-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:packages/client/src/lib/utils.js:truncate",
+      "type": "function",
+      "name": "truncate",
+      "filePath": "packages/client/src/lib/utils.js",
+      "lineRange": [
+        30,
+        34
+      ],
+      "summary": "Function truncate implements part of the utils.js module behavior.",
+      "tags": [
+        "exported",
+        "function",
+        "module-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:packages/client/src/lib/utils.js:getLanguageColor",
+      "type": "function",
+      "name": "getLanguageColor",
+      "filePath": "packages/client/src/lib/utils.js",
+      "lineRange": [
+        39,
+        54
+      ],
+      "summary": "Function getLanguageColor implements part of the utils.js module behavior.",
+      "tags": [
+        "exported",
+        "function",
+        "module-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:packages/client/src/lib/utils.js:formatNumber",
+      "type": "function",
+      "name": "formatNumber",
+      "filePath": "packages/client/src/lib/utils.js",
+      "lineRange": [
+        59,
+        63
+      ],
+      "summary": "Function formatNumber implements part of the utils.js module behavior.",
+      "tags": [
+        "exported",
+        "function",
+        "module-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/client/src/main.jsx",
+      "type": "file",
+      "name": "main.jsx",
+      "filePath": "packages/client/src/main.jsx",
+      "summary": "React application bootstrap that mounts the root component and global styles.",
+      "tags": [
+        "entry-point",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/client/src/pages/ChatPage.jsx",
+      "type": "file",
+      "name": "ChatPage.jsx",
+      "filePath": "packages/client/src/pages/ChatPage.jsx",
+      "summary": "React page component for the chat workflow.",
+      "tags": [
+        "component",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:packages/client/src/pages/ChatPage.jsx:ChatPage",
+      "type": "function",
+      "name": "ChatPage",
+      "filePath": "packages/client/src/pages/ChatPage.jsx",
+      "lineRange": [
+        26,
+        269
+      ],
+      "summary": "React component or exported unit named ChatPage defined in ChatPage.jsx.",
+      "tags": [
+        "exported",
+        "component",
+        "complex-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:packages/client/src/pages/DashboardPage.jsx",
+      "type": "file",
+      "name": "DashboardPage.jsx",
+      "filePath": "packages/client/src/pages/DashboardPage.jsx",
+      "summary": "React page component for the dashboard workflow.",
+      "tags": [
+        "component",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/client/src/pages/DashboardPage.jsx:DashboardPage",
+      "type": "function",
+      "name": "DashboardPage",
+      "filePath": "packages/client/src/pages/DashboardPage.jsx",
+      "lineRange": [
+        18,
+        206
+      ],
+      "summary": "React component or exported unit named DashboardPage defined in DashboardPage.jsx.",
+      "tags": [
+        "exported",
+        "component",
+        "complex-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:packages/client/src/pages/LoginPage.jsx",
+      "type": "file",
+      "name": "LoginPage.jsx",
+      "filePath": "packages/client/src/pages/LoginPage.jsx",
+      "summary": "React page component for the login workflow.",
+      "tags": [
+        "component",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/client/src/pages/LoginPage.jsx:LoginPage",
+      "type": "function",
+      "name": "LoginPage",
+      "filePath": "packages/client/src/pages/LoginPage.jsx",
+      "lineRange": [
+        8,
+        140
+      ],
+      "summary": "React component or exported unit named LoginPage defined in LoginPage.jsx.",
+      "tags": [
+        "exported",
+        "component",
+        "complex-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:packages/client/src/pages/ReposPage.jsx",
+      "type": "file",
+      "name": "ReposPage.jsx",
+      "filePath": "packages/client/src/pages/ReposPage.jsx",
+      "summary": "React page component for the repos workflow.",
+      "tags": [
+        "component",
+        "integration",
+        "javascript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:packages/client/src/pages/ReposPage.jsx:ReposPage",
+      "type": "function",
+      "name": "ReposPage",
+      "filePath": "packages/client/src/pages/ReposPage.jsx",
+      "lineRange": [
+        32,
+        279
+      ],
+      "summary": "React component or exported unit named ReposPage defined in ReposPage.jsx.",
+      "tags": [
+        "exported",
+        "component",
+        "complex-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:packages/client/src/pages/SettingsPage.jsx",
+      "type": "file",
+      "name": "SettingsPage.jsx",
+      "filePath": "packages/client/src/pages/SettingsPage.jsx",
+      "summary": "React page component for the settings workflow.",
+      "tags": [
+        "component",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/client/src/pages/SettingsPage.jsx:SettingsPage",
+      "type": "function",
+      "name": "SettingsPage",
+      "filePath": "packages/client/src/pages/SettingsPage.jsx",
+      "lineRange": [
+        45,
+        194
+      ],
+      "summary": "React component or exported unit named SettingsPage defined in SettingsPage.jsx.",
+      "tags": [
+        "exported",
+        "component",
+        "complex-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:packages/client/src/pages/SignupPage.jsx",
+      "type": "file",
+      "name": "SignupPage.jsx",
+      "filePath": "packages/client/src/pages/SignupPage.jsx",
+      "summary": "React page component for the signup workflow.",
+      "tags": [
+        "component",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/client/src/pages/SignupPage.jsx:SignupPage",
+      "type": "function",
+      "name": "SignupPage",
+      "filePath": "packages/client/src/pages/SignupPage.jsx",
+      "lineRange": [
+        8,
+        162
+      ],
+      "summary": "React component or exported unit named SignupPage defined in SignupPage.jsx.",
+      "tags": [
+        "exported",
+        "component",
+        "complex-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:packages/server/src/config/db.js",
+      "type": "file",
+      "name": "db.js",
+      "filePath": "packages/server/src/config/db.js",
+      "summary": "Server configuration module for db connectivity and runtime setup.",
+      "tags": [
+        "javascript",
+        "project-file",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/server/src/config/db.js:connectDB",
+      "type": "function",
+      "name": "connectDB",
+      "filePath": "packages/server/src/config/db.js",
+      "lineRange": [
+        6,
+        60
+      ],
+      "summary": "Function connectDB implements part of the db.js module behavior.",
+      "tags": [
+        "internal",
+        "function",
+        "complex-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/server/src/config/env.js",
+      "type": "file",
+      "name": "env.js",
+      "filePath": "packages/server/src/config/env.js",
+      "summary": "Server configuration module for env connectivity and runtime setup.",
+      "tags": [
+        "javascript",
+        "project-file",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/server/src/config/redis.js",
+      "type": "file",
+      "name": "redis.js",
+      "filePath": "packages/server/src/config/redis.js",
+      "summary": "Server configuration module for redis connectivity and runtime setup.",
+      "tags": [
+        "javascript",
+        "project-file",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:packages/server/src/config/redis.js:getRedis",
+      "type": "function",
+      "name": "getRedis",
+      "filePath": "packages/server/src/config/redis.js",
+      "lineRange": [
+        7,
+        42
+      ],
+      "summary": "Function getRedis implements part of the redis.js module behavior.",
+      "tags": [
+        "internal",
+        "function",
+        "module-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/server/src/models/CodeChunk.js",
+      "type": "file",
+      "name": "CodeChunk.js",
+      "filePath": "packages/server/src/models/CodeChunk.js",
+      "summary": "Mongoose data model module for the CodeChunk domain entity.",
+      "tags": [
+        "data-model",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/server/src/models/QueryLog.js",
+      "type": "file",
+      "name": "QueryLog.js",
+      "filePath": "packages/server/src/models/QueryLog.js",
+      "summary": "Mongoose data model module for the QueryLog domain entity.",
+      "tags": [
+        "data-model",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/server/src/services/chunker.service.js",
+      "type": "file",
+      "name": "chunker.service.js",
+      "filePath": "packages/server/src/services/chunker.service.js",
+      "summary": "Backend service module handling chunker workflow logic.",
+      "tags": [
+        "service",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:packages/server/src/services/chunker.service.js:ChunkerService",
+      "type": "class",
+      "name": "ChunkerService",
+      "filePath": "packages/server/src/services/chunker.service.js",
+      "lineRange": [
+        9,
+        366
+      ],
+      "summary": "Class ChunkerService groups 7 methods for chunker.service.js behavior.",
+      "tags": [
+        "internal",
+        "class",
+        "module-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:packages/server/src/services/embedding.service.js",
+      "type": "file",
+      "name": "embedding.service.js",
+      "filePath": "packages/server/src/services/embedding.service.js",
+      "summary": "Backend service module handling embedding workflow logic.",
+      "tags": [
+        "service",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:packages/server/src/services/embedding.service.js:EmbeddingService",
+      "type": "class",
+      "name": "EmbeddingService",
+      "filePath": "packages/server/src/services/embedding.service.js",
+      "lineRange": [
+        4,
+        84
+      ],
+      "summary": "Class EmbeddingService groups 4 methods for embedding.service.js behavior.",
+      "tags": [
+        "internal",
+        "class",
+        "module-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/server/src/services/github.service.js",
+      "type": "file",
+      "name": "github.service.js",
+      "filePath": "packages/server/src/services/github.service.js",
+      "summary": "Backend service module handling github workflow logic.",
+      "tags": [
+        "service",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:packages/server/src/services/github.service.js:GitHubService",
+      "type": "class",
+      "name": "GitHubService",
+      "filePath": "packages/server/src/services/github.service.js",
+      "lineRange": [
+        4,
+        222
+      ],
+      "summary": "Class GitHubService groups 9 methods for github.service.js behavior.",
+      "tags": [
+        "internal",
+        "class",
+        "module-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:packages/server/src/services/infra.service.js",
+      "type": "file",
+      "name": "infra.service.js",
+      "filePath": "packages/server/src/services/infra.service.js",
+      "summary": "Backend service module handling infra workflow logic.",
+      "tags": [
+        "service",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:packages/server/src/services/infra.service.js:InfraService",
+      "type": "class",
+      "name": "InfraService",
+      "filePath": "packages/server/src/services/infra.service.js",
+      "lineRange": [
+        6,
+        265
+      ],
+      "summary": "Class InfraService groups 6 methods for infra.service.js behavior.",
+      "tags": [
+        "internal",
+        "class",
+        "module-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:packages/server/src/services/ingestion.service.js",
+      "type": "file",
+      "name": "ingestion.service.js",
+      "filePath": "packages/server/src/services/ingestion.service.js",
+      "summary": "Backend service module handling ingestion workflow logic.",
+      "tags": [
+        "service",
+        "integration",
+        "javascript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:packages/server/src/services/ingestion.service.js:IngestionService",
+      "type": "class",
+      "name": "IngestionService",
+      "filePath": "packages/server/src/services/ingestion.service.js",
+      "lineRange": [
+        9,
+        195
+      ],
+      "summary": "Class IngestionService groups 1 methods for ingestion.service.js behavior.",
+      "tags": [
+        "internal",
+        "class",
+        "module-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:packages/server/src/services/query.service.js",
+      "type": "file",
+      "name": "query.service.js",
+      "filePath": "packages/server/src/services/query.service.js",
+      "summary": "Backend service module handling query workflow logic.",
+      "tags": [
+        "service",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:packages/server/src/services/query.service.js:QueryService",
+      "type": "class",
+      "name": "QueryService",
+      "filePath": "packages/server/src/services/query.service.js",
+      "lineRange": [
+        7,
+        193
+      ],
+      "summary": "Class QueryService groups 5 methods for query.service.js behavior.",
+      "tags": [
+        "internal",
+        "class",
+        "module-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:packages/server/src/workers/ingestion.worker.js",
+      "type": "file",
+      "name": "ingestion.worker.js",
+      "filePath": "packages/server/src/workers/ingestion.worker.js",
+      "summary": "Background worker module that processes queued repository ingestion jobs.",
+      "tags": [
+        "worker",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/server/src/workers/ingestion.worker.js:startIngestionWorker",
+      "type": "function",
+      "name": "startIngestionWorker",
+      "filePath": "packages/server/src/workers/ingestion.worker.js",
+      "lineRange": [
+        15,
+        68
+      ],
+      "summary": "Function startIngestionWorker implements part of the ingestion.worker.js module behavior.",
+      "tags": [
+        "exported",
+        "function",
+        "complex-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/server/src/workers/ingestion.worker.js:stopIngestionWorker",
+      "type": "function",
+      "name": "stopIngestionWorker",
+      "filePath": "packages/server/src/workers/ingestion.worker.js",
+      "lineRange": [
+        70,
+        75
+      ],
+      "summary": "Function stopIngestionWorker implements part of the ingestion.worker.js module behavior.",
+      "tags": [
+        "exported",
+        "function",
+        "module-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/server/src/index.js",
+      "type": "file",
+      "name": "index.js",
+      "filePath": "packages/server/src/index.js",
+      "summary": "Code module centered on start.",
+      "tags": [
+        "entry-point",
+        "integration",
+        "javascript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/server/src/index.js:start",
+      "type": "function",
+      "name": "start",
+      "filePath": "packages/server/src/index.js",
+      "lineRange": [
+        60,
+        82
+      ],
+      "summary": "Function start implements part of the index.js module behavior.",
+      "tags": [
+        "internal",
+        "function",
+        "module-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/server/src/middleware/auth.js",
+      "type": "file",
+      "name": "auth.js",
+      "filePath": "packages/server/src/middleware/auth.js",
+      "summary": "Express middleware module for auth behavior.",
+      "tags": [
+        "middleware",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:packages/server/src/middleware/auth.js:authMiddleware",
+      "type": "function",
+      "name": "authMiddleware",
+      "filePath": "packages/server/src/middleware/auth.js",
+      "lineRange": [
+        5,
+        47
+      ],
+      "summary": "Function authMiddleware implements part of the auth.js module behavior.",
+      "tags": [
+        "internal",
+        "function",
+        "complex-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/server/src/middleware/errorHandler.js",
+      "type": "file",
+      "name": "errorHandler.js",
+      "filePath": "packages/server/src/middleware/errorHandler.js",
+      "summary": "Express middleware module for error handler behavior.",
+      "tags": [
+        "middleware",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:packages/server/src/middleware/errorHandler.js:errorHandler",
+      "type": "function",
+      "name": "errorHandler",
+      "filePath": "packages/server/src/middleware/errorHandler.js",
+      "lineRange": [
+        1,
+        36
+      ],
+      "summary": "Function errorHandler implements part of the errorHandler.js module behavior.",
+      "tags": [
+        "internal",
+        "function",
+        "module-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/server/src/middleware/rateLimit.js",
+      "type": "file",
+      "name": "rateLimit.js",
+      "filePath": "packages/server/src/middleware/rateLimit.js",
+      "summary": "Express middleware module for rate limit behavior.",
+      "tags": [
+        "middleware",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/server/src/models/Organization.js",
+      "type": "file",
+      "name": "Organization.js",
+      "filePath": "packages/server/src/models/Organization.js",
+      "summary": "Mongoose data model module for the Organization domain entity.",
+      "tags": [
+        "data-model",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/server/src/models/Repository.js",
+      "type": "file",
+      "name": "Repository.js",
+      "filePath": "packages/server/src/models/Repository.js",
+      "summary": "Mongoose data model module for the Repository domain entity.",
+      "tags": [
+        "data-model",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/server/src/models/User.js",
+      "type": "file",
+      "name": "User.js",
+      "filePath": "packages/server/src/models/User.js",
+      "summary": "Mongoose data model module for the User domain entity.",
+      "tags": [
+        "data-model",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/server/src/routes/admin.routes.js",
+      "type": "file",
+      "name": "admin.routes.js",
+      "filePath": "packages/server/src/routes/admin.routes.js",
+      "summary": "Express route module exposing admin API endpoints.",
+      "tags": [
+        "api-handler",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/server/src/routes/auth.routes.js",
+      "type": "file",
+      "name": "auth.routes.js",
+      "filePath": "packages/server/src/routes/auth.routes.js",
+      "summary": "Express route module exposing auth API endpoints.",
+      "tags": [
+        "api-handler",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/server/src/routes/query.routes.js",
+      "type": "file",
+      "name": "query.routes.js",
+      "filePath": "packages/server/src/routes/query.routes.js",
+      "summary": "Express route module exposing query API endpoints.",
+      "tags": [
+        "api-handler",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/server/src/routes/repo.routes.js",
+      "type": "file",
+      "name": "repo.routes.js",
+      "filePath": "packages/server/src/routes/repo.routes.js",
+      "summary": "Express route module exposing repo API endpoints.",
+      "tags": [
+        "api-handler",
+        "integration",
+        "javascript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:packages/server/src/services/auth.service.js",
+      "type": "file",
+      "name": "auth.service.js",
+      "filePath": "packages/server/src/services/auth.service.js",
+      "summary": "Backend service module handling auth workflow logic.",
+      "tags": [
+        "service",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:packages/server/src/services/auth.service.js:AuthService",
+      "type": "class",
+      "name": "AuthService",
+      "filePath": "packages/server/src/services/auth.service.js",
+      "lineRange": [
+        6,
+        101
+      ],
+      "summary": "Class AuthService groups 4 methods for auth.service.js behavior.",
+      "tags": [
+        "internal",
+        "class",
+        "module-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "service:packages/client/Dockerfile",
+      "type": "service",
+      "name": "Dockerfile",
+      "filePath": "packages/client/Dockerfile",
+      "summary": "Container build definition for the React client deployment image.",
+      "tags": [
+        "infrastructure",
+        "containerization",
+        "dockerfile"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses a multi-stage container build to separate build-time and runtime concerns."
+    },
+    {
+      "id": "service:packages/client/Dockerfile:builder",
+      "type": "service",
+      "name": "builder",
+      "filePath": "packages/client/Dockerfile",
+      "lineRange": [
+        2,
+        12
+      ],
+      "summary": "Container service or build stage builder based on node:20-alpine.",
+      "tags": [
+        "containerization",
+        "service",
+        "infrastructure"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:packages/client/Dockerfile:nginx",
+      "type": "service",
+      "name": "nginx",
+      "filePath": "packages/client/Dockerfile",
+      "lineRange": [
+        13,
+        30
+      ],
+      "summary": "Container service or build stage nginx based on nginx:alpine.",
+      "tags": [
+        "containerization",
+        "service",
+        "infrastructure"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:packages/server/Dockerfile",
+      "type": "service",
+      "name": "Dockerfile",
+      "filePath": "packages/server/Dockerfile",
+      "summary": "Container build definition for the Express API server deployment image.",
+      "tags": [
+        "infrastructure",
+        "containerization",
+        "dockerfile"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses a multi-stage container build to separate build-time and runtime concerns."
+    },
+    {
+      "id": "service:packages/server/Dockerfile:builder",
+      "type": "service",
+      "name": "builder",
+      "filePath": "packages/server/Dockerfile",
+      "lineRange": [
+        2,
+        11
+      ],
+      "summary": "Container service or build stage builder based on node:20-alpine.",
+      "tags": [
+        "containerization",
+        "service",
+        "infrastructure"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:packages/server/Dockerfile:node",
+      "type": "service",
+      "name": "node",
+      "filePath": "packages/server/Dockerfile",
+      "lineRange": [
+        12,
+        29
+      ],
+      "summary": "Container service or build stage node based on node:20-alpine.",
+      "tags": [
+        "containerization",
+        "service",
+        "infrastructure"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": ".env.example",
+      "summary": "Environment variable template documenting runtime configuration for the API, database, Redis, Gemini, GitHub, and client base URL.",
+      "tags": [
+        "configuration",
+        "config",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Project overview documentation covering RepoBrain setup, architecture, technology choices, and API endpoints.",
+      "tags": [
+        "documentation",
+        "overview",
+        "markdown"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "service:docker-compose.yml",
+      "type": "service",
+      "name": "docker-compose.yml",
+      "filePath": "docker-compose.yml",
+      "summary": "Docker Compose configuration for running the supporting local services used by the full stack.",
+      "tags": [
+        "infrastructure",
+        "containerization",
+        "orchestration",
+        "yaml"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Package manifest defining scripts and dependencies for the monorepo workspace.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "json"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.understand-anything/.understandignore",
+      "type": "file",
+      "name": ".understandignore",
+      "filePath": ".understand-anything/.understandignore",
+      "summary": "code file used by the RepoBrain application.",
+      "tags": [
+        "project-config",
+        "project-file",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/client/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "packages/client/index.html",
+      "summary": "HTML shell that hosts the React single-page application mount point.",
+      "tags": [
+        "html",
+        "project-file",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:packages/client/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "packages/client/package.json",
+      "summary": "Package manifest defining scripts and dependencies for the React/Vite client.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "json"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/client/src/index.css",
+      "type": "file",
+      "name": "index.css",
+      "filePath": "packages/client/src/index.css",
+      "summary": "Global stylesheet defining Tailwind imports, theme variables, base styles, and reusable UI animations.",
+      "tags": [
+        "css",
+        "project-file",
+        "repo-intelligence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:packages/client/vite.config.js",
+      "type": "file",
+      "name": "vite.config.js",
+      "filePath": "packages/client/vite.config.js",
+      "summary": "Vite configuration for the React client build and development server.",
+      "tags": [
+        "javascript",
+        "project-file",
+        "repo-intelligence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:packages/server/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "packages/server/package.json",
+      "summary": "Package manifest defining scripts and dependencies for the Express server.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "json"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/server/test-e2e.js",
+      "type": "file",
+      "name": "test-e2e.js",
+      "filePath": "packages/server/test-e2e.js",
+      "summary": "End-to-end test script that exercises the server API workflows.",
+      "tags": [
+        "test",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:packages/server/test-e2e.js:request",
+      "type": "function",
+      "name": "request",
+      "filePath": "packages/server/test-e2e.js",
+      "lineRange": [
+        54,
+        64
+      ],
+      "summary": "Function request implements part of the test-e2e.js module behavior.",
+      "tags": [
+        "internal",
+        "function",
+        "module-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:packages/server/test-full-e2e.js",
+      "type": "file",
+      "name": "test-full-e2e.js",
+      "filePath": "packages/server/test-full-e2e.js",
+      "summary": "End-to-end test script that exercises the server API workflows.",
+      "tags": [
+        "test",
+        "javascript",
+        "repo-intelligence"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:packages/client/src/App.jsx",
+      "target": "function:packages/client/src/App.jsx:ProtectedRoute",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/App.jsx",
+      "target": "function:packages/client/src/App.jsx:PublicRoute",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/App.jsx",
+      "target": "function:packages/client/src/App.jsx:App",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/App.jsx",
+      "target": "function:packages/client/src/App.jsx:App",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/App.jsx",
+      "target": "file:packages/client/src/components/layout/DashboardLayout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/App.jsx",
+      "target": "file:packages/client/src/components/ui/LoadingSpinner.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/App.jsx",
+      "target": "file:packages/client/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/App.jsx",
+      "target": "file:packages/client/src/pages/ChatPage.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/App.jsx",
+      "target": "file:packages/client/src/pages/DashboardPage.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/App.jsx",
+      "target": "file:packages/client/src/pages/LoginPage.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/App.jsx",
+      "target": "file:packages/client/src/pages/ReposPage.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/App.jsx",
+      "target": "file:packages/client/src/pages/SettingsPage.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/App.jsx",
+      "target": "file:packages/client/src/pages/SignupPage.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/components/layout/DashboardLayout.jsx",
+      "target": "function:packages/client/src/components/layout/DashboardLayout.jsx:DashboardLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/components/layout/DashboardLayout.jsx",
+      "target": "function:packages/client/src/components/layout/DashboardLayout.jsx:DashboardLayout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/components/layout/DashboardLayout.jsx",
+      "target": "file:packages/client/src/components/layout/Sidebar.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/components/layout/Header.jsx",
+      "target": "function:packages/client/src/components/layout/Header.jsx:Header",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/components/layout/Header.jsx",
+      "target": "function:packages/client/src/components/layout/Header.jsx:Header",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/components/layout/Header.jsx",
+      "target": "file:packages/client/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/components/layout/Sidebar.jsx",
+      "target": "function:packages/client/src/components/layout/Sidebar.jsx:Sidebar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/components/layout/Sidebar.jsx",
+      "target": "function:packages/client/src/components/layout/Sidebar.jsx:Sidebar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/components/layout/Sidebar.jsx",
+      "target": "file:packages/client/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/components/ui/Badge.jsx",
+      "target": "function:packages/client/src/components/ui/Badge.jsx:Badge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/components/ui/Badge.jsx",
+      "target": "function:packages/client/src/components/ui/Badge.jsx:Badge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/components/ui/LoadingSpinner.jsx",
+      "target": "function:packages/client/src/components/ui/LoadingSpinner.jsx:LoadingSpinner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/components/ui/LoadingSpinner.jsx",
+      "target": "function:packages/client/src/components/ui/LoadingSpinner.jsx:LoadingSpinner",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/components/ui/Modal.jsx",
+      "target": "function:packages/client/src/components/ui/Modal.jsx:Modal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/components/ui/Modal.jsx",
+      "target": "function:packages/client/src/components/ui/Modal.jsx:Modal",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/context/AuthContext.jsx",
+      "target": "function:packages/client/src/context/AuthContext.jsx:AuthProvider",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/context/AuthContext.jsx",
+      "target": "function:packages/client/src/context/AuthContext.jsx:AuthProvider",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/context/AuthContext.jsx",
+      "target": "function:packages/client/src/context/AuthContext.jsx:useAuth",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/context/AuthContext.jsx",
+      "target": "function:packages/client/src/context/AuthContext.jsx:useAuth",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/context/AuthContext.jsx",
+      "target": "file:packages/client/src/lib/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/hooks/useChat.js",
+      "target": "function:packages/client/src/hooks/useChat.js:useChat",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/hooks/useChat.js",
+      "target": "function:packages/client/src/hooks/useChat.js:useChat",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/hooks/useChat.js",
+      "target": "file:packages/client/src/lib/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/lib/utils.js",
+      "target": "function:packages/client/src/lib/utils.js:timeAgo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/lib/utils.js",
+      "target": "function:packages/client/src/lib/utils.js:timeAgo",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/lib/utils.js",
+      "target": "function:packages/client/src/lib/utils.js:truncate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/lib/utils.js",
+      "target": "function:packages/client/src/lib/utils.js:truncate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/lib/utils.js",
+      "target": "function:packages/client/src/lib/utils.js:getLanguageColor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/lib/utils.js",
+      "target": "function:packages/client/src/lib/utils.js:getLanguageColor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/lib/utils.js",
+      "target": "function:packages/client/src/lib/utils.js:formatNumber",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/lib/utils.js",
+      "target": "function:packages/client/src/lib/utils.js:formatNumber",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/main.jsx",
+      "target": "file:packages/client/src/App.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/main.jsx",
+      "target": "file:packages/client/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/main.jsx",
+      "target": "file:packages/client/src/index.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/ChatPage.jsx",
+      "target": "function:packages/client/src/pages/ChatPage.jsx:ChatPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/pages/ChatPage.jsx",
+      "target": "function:packages/client/src/pages/ChatPage.jsx:ChatPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/pages/ChatPage.jsx",
+      "target": "file:packages/client/src/components/layout/Header.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/ChatPage.jsx",
+      "target": "file:packages/client/src/components/ui/Badge.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/ChatPage.jsx",
+      "target": "file:packages/client/src/components/ui/Button.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/ChatPage.jsx",
+      "target": "file:packages/client/src/hooks/useChat.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/DashboardPage.jsx",
+      "target": "function:packages/client/src/pages/DashboardPage.jsx:DashboardPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/pages/DashboardPage.jsx",
+      "target": "function:packages/client/src/pages/DashboardPage.jsx:DashboardPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/pages/DashboardPage.jsx",
+      "target": "file:packages/client/src/components/layout/Header.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/DashboardPage.jsx",
+      "target": "file:packages/client/src/components/ui/Badge.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/DashboardPage.jsx",
+      "target": "file:packages/client/src/lib/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/DashboardPage.jsx",
+      "target": "file:packages/client/src/lib/utils.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/LoginPage.jsx",
+      "target": "function:packages/client/src/pages/LoginPage.jsx:LoginPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/pages/LoginPage.jsx",
+      "target": "function:packages/client/src/pages/LoginPage.jsx:LoginPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/pages/LoginPage.jsx",
+      "target": "file:packages/client/src/components/ui/Button.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/LoginPage.jsx",
+      "target": "file:packages/client/src/components/ui/Input.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/LoginPage.jsx",
+      "target": "file:packages/client/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/ReposPage.jsx",
+      "target": "function:packages/client/src/pages/ReposPage.jsx:ReposPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/pages/ReposPage.jsx",
+      "target": "function:packages/client/src/pages/ReposPage.jsx:ReposPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/pages/ReposPage.jsx",
+      "target": "file:packages/client/src/components/layout/Header.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/ReposPage.jsx",
+      "target": "file:packages/client/src/components/ui/Badge.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/ReposPage.jsx",
+      "target": "file:packages/client/src/components/ui/Button.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/ReposPage.jsx",
+      "target": "file:packages/client/src/components/ui/Input.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/ReposPage.jsx",
+      "target": "file:packages/client/src/components/ui/LoadingSpinner.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/ReposPage.jsx",
+      "target": "file:packages/client/src/components/ui/Modal.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/ReposPage.jsx",
+      "target": "file:packages/client/src/lib/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/ReposPage.jsx",
+      "target": "file:packages/client/src/lib/utils.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/SettingsPage.jsx",
+      "target": "function:packages/client/src/pages/SettingsPage.jsx:SettingsPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/pages/SettingsPage.jsx",
+      "target": "function:packages/client/src/pages/SettingsPage.jsx:SettingsPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/pages/SettingsPage.jsx",
+      "target": "file:packages/client/src/components/layout/Header.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/SettingsPage.jsx",
+      "target": "file:packages/client/src/components/ui/Badge.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/SettingsPage.jsx",
+      "target": "file:packages/client/src/components/ui/Button.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/SettingsPage.jsx",
+      "target": "file:packages/client/src/components/ui/Input.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/SettingsPage.jsx",
+      "target": "file:packages/client/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/SignupPage.jsx",
+      "target": "function:packages/client/src/pages/SignupPage.jsx:SignupPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/client/src/pages/SignupPage.jsx",
+      "target": "function:packages/client/src/pages/SignupPage.jsx:SignupPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/client/src/pages/SignupPage.jsx",
+      "target": "file:packages/client/src/components/ui/Button.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/SignupPage.jsx",
+      "target": "file:packages/client/src/components/ui/Input.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/client/src/pages/SignupPage.jsx",
+      "target": "file:packages/client/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/config/db.js",
+      "target": "function:packages/server/src/config/db.js:connectDB",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/server/src/config/db.js",
+      "target": "file:packages/server/src/config/env.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/config/redis.js",
+      "target": "function:packages/server/src/config/redis.js:getRedis",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/server/src/config/redis.js",
+      "target": "file:packages/server/src/config/env.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/chunker.service.js",
+      "target": "class:packages/server/src/services/chunker.service.js:ChunkerService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/server/src/services/embedding.service.js",
+      "target": "class:packages/server/src/services/embedding.service.js:EmbeddingService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/server/src/services/embedding.service.js",
+      "target": "file:packages/server/src/config/env.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/github.service.js",
+      "target": "class:packages/server/src/services/github.service.js:GitHubService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/server/src/services/github.service.js",
+      "target": "file:packages/server/src/config/env.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/infra.service.js",
+      "target": "class:packages/server/src/services/infra.service.js:InfraService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/server/src/services/ingestion.service.js",
+      "target": "class:packages/server/src/services/ingestion.service.js:IngestionService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/server/src/services/ingestion.service.js",
+      "target": "file:packages/server/src/models/CodeChunk.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/ingestion.service.js",
+      "target": "file:packages/server/src/models/Organization.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/ingestion.service.js",
+      "target": "file:packages/server/src/models/Repository.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/ingestion.service.js",
+      "target": "file:packages/server/src/services/chunker.service.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/ingestion.service.js",
+      "target": "file:packages/server/src/services/embedding.service.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/ingestion.service.js",
+      "target": "file:packages/server/src/services/github.service.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/ingestion.service.js",
+      "target": "file:packages/server/src/services/infra.service.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/query.service.js",
+      "target": "class:packages/server/src/services/query.service.js:QueryService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/server/src/services/query.service.js",
+      "target": "file:packages/server/src/config/env.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/query.service.js",
+      "target": "file:packages/server/src/models/CodeChunk.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/query.service.js",
+      "target": "file:packages/server/src/models/QueryLog.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/query.service.js",
+      "target": "file:packages/server/src/services/embedding.service.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/workers/ingestion.worker.js",
+      "target": "function:packages/server/src/workers/ingestion.worker.js:startIngestionWorker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/server/src/workers/ingestion.worker.js",
+      "target": "function:packages/server/src/workers/ingestion.worker.js:startIngestionWorker",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/server/src/workers/ingestion.worker.js",
+      "target": "function:packages/server/src/workers/ingestion.worker.js:stopIngestionWorker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/server/src/workers/ingestion.worker.js",
+      "target": "function:packages/server/src/workers/ingestion.worker.js:stopIngestionWorker",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/server/src/workers/ingestion.worker.js",
+      "target": "file:packages/server/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/workers/ingestion.worker.js",
+      "target": "file:packages/server/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/workers/ingestion.worker.js",
+      "target": "file:packages/server/src/services/ingestion.service.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/index.js",
+      "target": "function:packages/server/src/index.js:start",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/server/src/index.js",
+      "target": "file:packages/server/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/index.js",
+      "target": "file:packages/server/src/config/env.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/index.js",
+      "target": "file:packages/server/src/middleware/errorHandler.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/index.js",
+      "target": "file:packages/server/src/middleware/rateLimit.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/index.js",
+      "target": "file:packages/server/src/routes/admin.routes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/index.js",
+      "target": "file:packages/server/src/routes/auth.routes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/index.js",
+      "target": "file:packages/server/src/routes/query.routes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/index.js",
+      "target": "file:packages/server/src/routes/repo.routes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/middleware/auth.js",
+      "target": "function:packages/server/src/middleware/auth.js:authMiddleware",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/server/src/middleware/auth.js",
+      "target": "file:packages/server/src/config/env.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/middleware/auth.js",
+      "target": "file:packages/server/src/models/User.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/middleware/errorHandler.js",
+      "target": "function:packages/server/src/middleware/errorHandler.js:errorHandler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/server/src/routes/admin.routes.js",
+      "target": "file:packages/server/src/middleware/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/admin.routes.js",
+      "target": "file:packages/server/src/models/CodeChunk.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/admin.routes.js",
+      "target": "file:packages/server/src/models/QueryLog.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/admin.routes.js",
+      "target": "file:packages/server/src/models/Repository.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/admin.routes.js",
+      "target": "file:packages/server/src/models/User.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/auth.routes.js",
+      "target": "file:packages/server/src/middleware/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/auth.routes.js",
+      "target": "file:packages/server/src/middleware/rateLimit.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/auth.routes.js",
+      "target": "file:packages/server/src/services/auth.service.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/query.routes.js",
+      "target": "file:packages/server/src/middleware/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/query.routes.js",
+      "target": "file:packages/server/src/middleware/rateLimit.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/query.routes.js",
+      "target": "file:packages/server/src/services/query.service.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/repo.routes.js",
+      "target": "file:packages/server/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/repo.routes.js",
+      "target": "file:packages/server/src/middleware/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/repo.routes.js",
+      "target": "file:packages/server/src/models/CodeChunk.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/repo.routes.js",
+      "target": "file:packages/server/src/models/Organization.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/repo.routes.js",
+      "target": "file:packages/server/src/models/Repository.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/routes/repo.routes.js",
+      "target": "file:packages/server/src/services/ingestion.service.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/auth.service.js",
+      "target": "class:packages/server/src/services/auth.service.js:AuthService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/server/src/services/auth.service.js",
+      "target": "file:packages/server/src/config/env.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/auth.service.js",
+      "target": "file:packages/server/src/models/Organization.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/server/src/services/auth.service.js",
+      "target": "file:packages/server/src/models/User.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "service:packages/client/Dockerfile",
+      "target": "service:packages/client/Dockerfile:builder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "service:packages/client/Dockerfile",
+      "target": "service:packages/client/Dockerfile:nginx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "service:packages/client/Dockerfile",
+      "target": "file:packages/client/src/main.jsx",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "service:packages/server/Dockerfile",
+      "target": "service:packages/server/Dockerfile:builder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "service:packages/server/Dockerfile",
+      "target": "service:packages/server/Dockerfile:node",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "service:packages/server/Dockerfile",
+      "target": "file:packages/server/src/index.js",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "config:.env.example",
+      "target": "file:packages/server/src/config/env.js",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:packages/server/src/index.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:packages/client/src/App.jsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "service:docker-compose.yml",
+      "target": "service:packages/server/Dockerfile",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml",
+      "target": "service:packages/client/Dockerfile",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:packages/server/src/index.js",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:packages/client/src/main.jsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:packages/server/test-e2e.js",
+      "target": "function:packages/server/test-e2e.js:request",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "config:packages/client/package.json",
+      "target": "file:packages/client/src/main.jsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:packages/client/vite.config.js",
+      "target": "file:packages/client/src/main.jsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:packages/server/package.json",
+      "target": "file:packages/server/src/index.js",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:project-overview-and-config",
+      "name": "Project Overview and Configuration",
+      "description": "Repository documentation, environment templates, package manifests, and build configuration that explain and configure the monorepo.",
+      "nodeIds": [
+        "config:.env.example",
+        "config:package.json",
+        "config:packages/client/package.json",
+        "document:README.md",
+        "file:.understand-anything/.understandignore",
+        "file:packages/client/vite.config.js"
+      ]
+    },
+    {
+      "id": "layer:client-application",
+      "name": "Client Application",
+      "description": "React/Vite frontend pages, layout, UI components, hooks, context, styling, and browser entry point.",
+      "nodeIds": [
+        "file:packages/client/index.html",
+        "file:packages/client/src/App.jsx",
+        "file:packages/client/src/components/layout/DashboardLayout.jsx",
+        "file:packages/client/src/components/layout/Header.jsx",
+        "file:packages/client/src/components/layout/Sidebar.jsx",
+        "file:packages/client/src/components/ui/Badge.jsx",
+        "file:packages/client/src/components/ui/Button.jsx",
+        "file:packages/client/src/components/ui/Input.jsx",
+        "file:packages/client/src/components/ui/LoadingSpinner.jsx",
+        "file:packages/client/src/components/ui/Modal.jsx",
+        "file:packages/client/src/context/AuthContext.jsx",
+        "file:packages/client/src/hooks/useChat.js",
+        "file:packages/client/src/index.css",
+        "file:packages/client/src/lib/api.js",
+        "file:packages/client/src/lib/utils.js",
+        "file:packages/client/src/main.jsx",
+        "file:packages/client/src/pages/ChatPage.jsx",
+        "file:packages/client/src/pages/DashboardPage.jsx",
+        "file:packages/client/src/pages/LoginPage.jsx",
+        "file:packages/client/src/pages/ReposPage.jsx",
+        "file:packages/client/src/pages/SettingsPage.jsx",
+        "file:packages/client/src/pages/SignupPage.jsx"
+      ]
+    },
+    {
+      "id": "layer:backend-api-and-services",
+      "name": "Backend API and Services",
+      "description": "Express application entry point, routes, middleware, configuration modules, service workflows, and background ingestion worker.",
+      "nodeIds": [
+        "config:packages/server/package.json",
+        "file:packages/server/src/config/db.js",
+        "file:packages/server/src/config/env.js",
+        "file:packages/server/src/config/redis.js",
+        "file:packages/server/src/index.js",
+        "file:packages/server/src/middleware/auth.js",
+        "file:packages/server/src/middleware/errorHandler.js",
+        "file:packages/server/src/middleware/rateLimit.js",
+        "file:packages/server/src/routes/admin.routes.js",
+        "file:packages/server/src/routes/auth.routes.js",
+        "file:packages/server/src/routes/query.routes.js",
+        "file:packages/server/src/routes/repo.routes.js",
+        "file:packages/server/src/services/auth.service.js",
+        "file:packages/server/src/services/chunker.service.js",
+        "file:packages/server/src/services/embedding.service.js",
+        "file:packages/server/src/services/github.service.js",
+        "file:packages/server/src/services/infra.service.js",
+        "file:packages/server/src/services/ingestion.service.js",
+        "file:packages/server/src/services/query.service.js",
+        "file:packages/server/src/workers/ingestion.worker.js"
+      ]
+    },
+    {
+      "id": "layer:data-models",
+      "name": "Data Models",
+      "description": "Mongoose persistence models for organizations, repositories, users, code chunks, and query logs.",
+      "nodeIds": [
+        "file:packages/server/src/models/CodeChunk.js",
+        "file:packages/server/src/models/Organization.js",
+        "file:packages/server/src/models/QueryLog.js",
+        "file:packages/server/src/models/Repository.js",
+        "file:packages/server/src/models/User.js"
+      ]
+    },
+    {
+      "id": "layer:tests",
+      "name": "Tests",
+      "description": "End-to-end scripts that exercise API behavior and full application workflows.",
+      "nodeIds": [
+        "file:packages/server/test-e2e.js",
+        "file:packages/server/test-full-e2e.js"
+      ]
+    },
+    {
+      "id": "layer:infrastructure-and-deployment",
+      "name": "Infrastructure and Deployment",
+      "description": "Dockerfiles, Docker Compose, and extracted container service stages used to build and run the stack.",
+      "nodeIds": [
+        "service:docker-compose.yml",
+        "service:packages/client/Dockerfile",
+        "service:packages/client/Dockerfile:builder",
+        "service:packages/client/Dockerfile:nginx",
+        "service:packages/server/Dockerfile",
+        "service:packages/server/Dockerfile:builder",
+        "service:packages/server/Dockerfile:node"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Project Overview",
+      "description": "Start with the README to understand RepoBrain as a repository intelligence platform, then use the root manifest to see how the monorepo runs client and server workspaces.",
+      "nodeIds": [
+        "document:README.md",
+        "config:package.json"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Frontend Entry and Routing",
+      "description": "Follow the browser entry point into the top-level React routing component, where public routes, protected routes, and the dashboard shell are wired together.",
+      "nodeIds": [
+        "file:packages/client/src/main.jsx",
+        "file:packages/client/src/App.jsx",
+        "file:packages/client/src/components/layout/DashboardLayout.jsx"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Authentication State",
+      "description": "Review the frontend authentication context and API client together, since session state and bearer-token requests underpin the protected dashboard experience.",
+      "nodeIds": [
+        "file:packages/client/src/context/AuthContext.jsx",
+        "file:packages/client/src/lib/api.js",
+        "file:packages/client/src/pages/LoginPage.jsx",
+        "file:packages/client/src/pages/SignupPage.jsx"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Core Dashboard Workflows",
+      "description": "Inspect the main pages for repositories, chat, settings, and summary dashboards to see how users connect repositories and query indexed code.",
+      "nodeIds": [
+        "file:packages/client/src/pages/DashboardPage.jsx",
+        "file:packages/client/src/pages/ReposPage.jsx",
+        "file:packages/client/src/pages/ChatPage.jsx",
+        "file:packages/client/src/hooks/useChat.js"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "API Server Bootstrap",
+      "description": "Move to the Express entry point, where middleware, routes, database connectivity, and optional worker startup are assembled into the backend service.",
+      "nodeIds": [
+        "file:packages/server/src/index.js",
+        "file:packages/server/src/config/env.js",
+        "file:packages/server/src/config/db.js",
+        "file:packages/server/src/config/redis.js"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "HTTP API Surface",
+      "description": "Read the route modules and middleware to understand authentication, repository ingestion triggers, query endpoints, admin stats, rate limiting, and error handling.",
+      "nodeIds": [
+        "file:packages/server/src/routes/auth.routes.js",
+        "file:packages/server/src/routes/repo.routes.js",
+        "file:packages/server/src/routes/query.routes.js",
+        "file:packages/server/src/routes/admin.routes.js",
+        "file:packages/server/src/middleware/auth.js",
+        "file:packages/server/src/middleware/errorHandler.js"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Ingestion and RAG Services",
+      "description": "Trace the backend services that clone GitHub repositories, chunk code, parse infrastructure files, create Gemini embeddings, and answer questions from retrieved context.",
+      "nodeIds": [
+        "file:packages/server/src/services/github.service.js",
+        "file:packages/server/src/services/ingestion.service.js",
+        "file:packages/server/src/services/chunker.service.js",
+        "file:packages/server/src/services/infra.service.js",
+        "file:packages/server/src/services/embedding.service.js",
+        "file:packages/server/src/services/query.service.js",
+        "file:packages/server/src/workers/ingestion.worker.js"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Persistence Model",
+      "description": "Inspect the Mongoose models to see how users, organizations, repositories, code chunks, and query logs are persisted and related.",
+      "nodeIds": [
+        "file:packages/server/src/models/User.js",
+        "file:packages/server/src/models/Organization.js",
+        "file:packages/server/src/models/Repository.js",
+        "file:packages/server/src/models/CodeChunk.js",
+        "file:packages/server/src/models/QueryLog.js"
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Deployment Topology",
+      "description": "Finish with the Docker and Compose files to understand how the React client, Express server, MongoDB, and Redis fit into local and containerized deployments.",
+      "nodeIds": [
+        "service:docker-compose.yml",
+        "service:packages/client/Dockerfile",
+        "service:packages/server/Dockerfile",
+        "config:.env.example"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2025 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "5ea9ae4ad0f637c7d4bd1b8b16b3012c40313efa",
+  "generatedAt": "2026-06-01T04:50:55.835Z",
+  "files": {
+    ".env.example": {
+      "filePath": ".env.example",
+      "contentHash": "0630232bd044050e76def004114a3d265bdb415360aa4c7b0483841887c08fa9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    ".understand-anything/.understandignore": {
+      "filePath": ".understand-anything/.understandignore",
+      "contentHash": "f938d9139f021319f63bb2724f9a6170b854013ecec6ef56157db55ee33c6867",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": false
+    },
+    "docker-compose.yml": {
+      "filePath": "docker-compose.yml",
+      "contentHash": "c04b554668336097d1852d705db4569bdceb9bbff2079f758de221d4b72045e3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 76,
+      "hasStructuralAnalysis": true
+    },
+    "package.json": {
+      "filePath": "package.json",
+      "contentHash": "1bb932b8be5f3b1384fdfb350b5f8f7ce38461bb8933f0e2775fff7adef86e7c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/Dockerfile": {
+      "filePath": "packages/client/Dockerfile",
+      "contentHash": "cf30f783fb5449f46dcd6a1e1f6e0de1e9153bbf396b801e818024d3a95bc38a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/index.html": {
+      "filePath": "packages/client/index.html",
+      "contentHash": "5239664ae67df8764fff1ceb49ba714fcc4c7cba21e3651a90c2a65c756c9a3c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "packages/client/package.json": {
+      "filePath": "packages/client/package.json",
+      "contentHash": "98950f1191ae3d0629828b5eecea521ecce24d1d3e197083804e52b00d51f353",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/App.jsx": {
+      "filePath": "packages/client/src/App.jsx",
+      "contentHash": "ab7a4ca7c30ced455d1507db0ac722e9d3c34da052ed30180060f4af35e75f77",
+      "functions": [
+        {
+          "name": "ProtectedRoute",
+          "params": [],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "PublicRoute",
+          "params": [],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "App",
+          "params": [],
+          "exported": true,
+          "lineCount": 40
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Routes",
+            "Route",
+            "Navigate"
+          ]
+        },
+        {
+          "source": "./context/AuthContext.jsx",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "./components/layout/DashboardLayout.jsx",
+          "specifiers": [
+            "DashboardLayout"
+          ]
+        },
+        {
+          "source": "./pages/LoginPage.jsx",
+          "specifiers": [
+            "LoginPage"
+          ]
+        },
+        {
+          "source": "./pages/SignupPage.jsx",
+          "specifiers": [
+            "SignupPage"
+          ]
+        },
+        {
+          "source": "./pages/DashboardPage.jsx",
+          "specifiers": [
+            "DashboardPage"
+          ]
+        },
+        {
+          "source": "./pages/ChatPage.jsx",
+          "specifiers": [
+            "ChatPage"
+          ]
+        },
+        {
+          "source": "./pages/ReposPage.jsx",
+          "specifiers": [
+            "ReposPage"
+          ]
+        },
+        {
+          "source": "./pages/SettingsPage.jsx",
+          "specifiers": [
+            "SettingsPage"
+          ]
+        },
+        {
+          "source": "./components/ui/LoadingSpinner.jsx",
+          "specifiers": [
+            "LoadingSpinner"
+          ]
+        }
+      ],
+      "exports": [
+        "App"
+      ],
+      "totalLines": 88,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/components/layout/DashboardLayout.jsx": {
+      "filePath": "packages/client/src/components/layout/DashboardLayout.jsx",
+      "contentHash": "ac453b3ef8d4391a92273031e8a514b53a2b8e44b3e4f52add52badc0bd943b0",
+      "functions": [
+        {
+          "name": "DashboardLayout",
+          "params": [],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Outlet"
+          ]
+        },
+        {
+          "source": "./Sidebar.jsx",
+          "specifiers": [
+            "Sidebar"
+          ]
+        }
+      ],
+      "exports": [
+        "DashboardLayout"
+      ],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/components/layout/Header.jsx": {
+      "filePath": "packages/client/src/components/layout/Header.jsx",
+      "contentHash": "d65f2a4de95a3b63232ac01eec84273ba4f6e6c9f7f8002c80d3e000a03f31c7",
+      "functions": [
+        {
+          "name": "Header",
+          "params": [],
+          "exported": true,
+          "lineCount": 51
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Bell",
+            "Search"
+          ]
+        },
+        {
+          "source": "../../context/AuthContext.jsx",
+          "specifiers": [
+            "useAuth"
+          ]
+        }
+      ],
+      "exports": [
+        "Header"
+      ],
+      "totalLines": 55,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/components/layout/Sidebar.jsx": {
+      "filePath": "packages/client/src/components/layout/Sidebar.jsx",
+      "contentHash": "a35317763daa8d04a899a1d77a9620f804c88ea17fc17621709c3fa8d7d0a265",
+      "functions": [
+        {
+          "name": "Sidebar",
+          "params": [],
+          "exported": true,
+          "lineCount": 98
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "NavLink",
+            "useLocation"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "LayoutDashboard",
+            "MessageSquareCode",
+            "GitFork",
+            "Settings",
+            "LogOut",
+            "Brain",
+            "ChevronLeft",
+            "ChevronRight"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "../../context/AuthContext.jsx",
+          "specifiers": [
+            "useAuth"
+          ]
+        }
+      ],
+      "exports": [
+        "Sidebar"
+      ],
+      "totalLines": 120,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/components/ui/Badge.jsx": {
+      "filePath": "packages/client/src/components/ui/Badge.jsx",
+      "contentHash": "11de261c9ffbf11748b6c2a08fc847315f7cf2e3ded136c3c3ea55ce22e21ddc",
+      "functions": [
+        {
+          "name": "Badge",
+          "params": [],
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "Badge"
+      ],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/components/ui/Button.jsx": {
+      "filePath": "packages/client/src/components/ui/Button.jsx",
+      "contentHash": "9ae0fc158c2b9896bc935e385825f69e927c094833605b10a4d7f065c767878c",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "forwardRef"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 82,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/components/ui/Input.jsx": {
+      "filePath": "packages/client/src/components/ui/Input.jsx",
+      "contentHash": "3422a09a99ea6822928872b9ffb3ea546bf325ce5c54193ce6eedb9107a875c5",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "forwardRef"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/components/ui/LoadingSpinner.jsx": {
+      "filePath": "packages/client/src/components/ui/LoadingSpinner.jsx",
+      "contentHash": "f6206e4d5c2bcfcb022303fc2ef6855dd142c824307c0ce71b13c0b50acddd79",
+      "functions": [
+        {
+          "name": "LoadingSpinner",
+          "params": [],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "LoadingSpinner"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/components/ui/Modal.jsx": {
+      "filePath": "packages/client/src/components/ui/Modal.jsx",
+      "contentHash": "6281e7f909f09e0ed5f6dee20cead43bff72860f522d0205efacdd10b3d07d85",
+      "functions": [
+        {
+          "name": "Modal",
+          "params": [],
+          "exported": true,
+          "lineCount": 61
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useRef"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "X"
+          ]
+        }
+      ],
+      "exports": [
+        "Modal"
+      ],
+      "totalLines": 65,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/context/AuthContext.jsx": {
+      "filePath": "packages/client/src/context/AuthContext.jsx",
+      "contentHash": "a8a26e9c1c88d39a6022a284e66ac5ab68c980066fffe293e1033c6b6d5e6bf1",
+      "functions": [
+        {
+          "name": "AuthProvider",
+          "params": [],
+          "exported": true,
+          "lineCount": 69
+        },
+        {
+          "name": "useAuth",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "createContext",
+            "useContext",
+            "useState",
+            "useEffect",
+            "useCallback"
+          ]
+        },
+        {
+          "source": "../lib/api.js",
+          "specifiers": [
+            "api"
+          ]
+        }
+      ],
+      "exports": [
+        "AuthProvider",
+        "useAuth"
+      ],
+      "totalLines": 85,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/hooks/useChat.js": {
+      "filePath": "packages/client/src/hooks/useChat.js",
+      "contentHash": "11958dbeade11beee9ffddea1aad4402202cdafad9d22cb5f1cde410dd229c06",
+      "functions": [
+        {
+          "name": "useChat",
+          "params": [],
+          "exported": true,
+          "lineCount": 58
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState",
+            "useCallback",
+            "useRef"
+          ]
+        },
+        {
+          "source": "../lib/api.js",
+          "specifiers": [
+            "api"
+          ]
+        }
+      ],
+      "exports": [
+        "useChat"
+      ],
+      "totalLines": 62,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/index.css": {
+      "filePath": "packages/client/src/index.css",
+      "contentHash": "4adf71416e171dc4b53c2b138bc8b196cd85c6db175882a8ad81dcdfed37d9f8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 166,
+      "hasStructuralAnalysis": false
+    },
+    "packages/client/src/lib/api.js": {
+      "filePath": "packages/client/src/lib/api.js",
+      "contentHash": "6aa81c30befe8f3b171707de3998ce76b7e2d117d68896357fc1028e3c69d8c2",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "axios",
+          "specifiers": [
+            "axios"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/lib/utils.js": {
+      "filePath": "packages/client/src/lib/utils.js",
+      "contentHash": "0e66ebe0e9a2c0d91dfe9ae1844bce08d91c8a8d2fdc4addbebde96a6e717aa0",
+      "functions": [
+        {
+          "name": "timeAgo",
+          "params": [
+            "dateString"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "truncate",
+          "params": [
+            "str"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "getLanguageColor",
+          "params": [
+            "lang"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "formatNumber",
+          "params": [
+            "num"
+          ],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "timeAgo",
+        "truncate",
+        "getLanguageColor",
+        "formatNumber"
+      ],
+      "totalLines": 64,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/main.jsx": {
+      "filePath": "packages/client/src/main.jsx",
+      "contentHash": "c8cd46344cfb139554393a4edfa65f6c557bbd7eef542b503fbc5a1689977c0b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "StrictMode"
+          ]
+        },
+        {
+          "source": "react-dom/client",
+          "specifiers": [
+            "createRoot"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "BrowserRouter"
+          ]
+        },
+        {
+          "source": "./context/AuthContext.jsx",
+          "specifiers": [
+            "AuthProvider"
+          ]
+        },
+        {
+          "source": "./App.jsx",
+          "specifiers": [
+            "App"
+          ]
+        },
+        {
+          "source": "./index.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/pages/ChatPage.jsx": {
+      "filePath": "packages/client/src/pages/ChatPage.jsx",
+      "contentHash": "f7d8f1cd91d42ff84dca7a14323d0a671c5e84248d13706a0fada46f0efb0eab",
+      "functions": [
+        {
+          "name": "ChatPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 244
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState",
+            "useRef",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "../components/layout/Header.jsx",
+          "specifiers": [
+            "Header"
+          ]
+        },
+        {
+          "source": "../components/ui/Button.jsx",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "../components/ui/Badge.jsx",
+          "specifiers": [
+            "Badge"
+          ]
+        },
+        {
+          "source": "../hooks/useChat.js",
+          "specifiers": [
+            "useChat"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Send",
+            "Brain",
+            "FileCode2",
+            "RotateCcw",
+            "Copy",
+            "Check",
+            "Sparkles",
+            "Code2",
+            "Zap"
+          ]
+        },
+        {
+          "source": "react-markdown",
+          "specifiers": [
+            "ReactMarkdown"
+          ]
+        }
+      ],
+      "exports": [
+        "ChatPage"
+      ],
+      "totalLines": 270,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/pages/DashboardPage.jsx": {
+      "filePath": "packages/client/src/pages/DashboardPage.jsx",
+      "contentHash": "ccb8ed2a7d47de1e899a15266fbc32b57b693c5c9dd06ec8aeee87a04d0cd22c",
+      "functions": [
+        {
+          "name": "DashboardPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 189
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "../components/layout/Header.jsx",
+          "specifiers": [
+            "Header"
+          ]
+        },
+        {
+          "source": "../components/ui/Badge.jsx",
+          "specifiers": [
+            "Badge"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "GitFork",
+            "Code2",
+            "MessageSquareCode",
+            "Users",
+            "TrendingUp",
+            "ArrowUpRight",
+            "Brain",
+            "Sparkles"
+          ]
+        },
+        {
+          "source": "../lib/api.js",
+          "specifiers": [
+            "api"
+          ]
+        },
+        {
+          "source": "../lib/utils.js",
+          "specifiers": [
+            "timeAgo",
+            "formatNumber"
+          ]
+        }
+      ],
+      "exports": [
+        "DashboardPage"
+      ],
+      "totalLines": 207,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/pages/LoginPage.jsx": {
+      "filePath": "packages/client/src/pages/LoginPage.jsx",
+      "contentHash": "d4c79e744cb56303aeeb27688050049604b679bc75f4a006840569de581c3948",
+      "functions": [
+        {
+          "name": "LoginPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 133
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useNavigate"
+          ]
+        },
+        {
+          "source": "../context/AuthContext.jsx",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../components/ui/Button.jsx",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "../components/ui/Input.jsx",
+          "specifiers": [
+            "Input"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Mail",
+            "Lock",
+            "Brain",
+            "ArrowRight"
+          ]
+        }
+      ],
+      "exports": [
+        "LoginPage"
+      ],
+      "totalLines": 141,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/pages/ReposPage.jsx": {
+      "filePath": "packages/client/src/pages/ReposPage.jsx",
+      "contentHash": "18cce26577610b8261418bbcd4b10966c289487471f17366bfcd9d709000bb18",
+      "functions": [
+        {
+          "name": "ReposPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 248
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "../components/layout/Header.jsx",
+          "specifiers": [
+            "Header"
+          ]
+        },
+        {
+          "source": "../components/ui/Button.jsx",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "../components/ui/Badge.jsx",
+          "specifiers": [
+            "Badge"
+          ]
+        },
+        {
+          "source": "../components/ui/Modal.jsx",
+          "specifiers": [
+            "Modal"
+          ]
+        },
+        {
+          "source": "../components/ui/Input.jsx",
+          "specifiers": [
+            "Input"
+          ]
+        },
+        {
+          "source": "../components/ui/LoadingSpinner.jsx",
+          "specifiers": [
+            "LoadingSpinner"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Plus",
+            "GitFork",
+            "Link2",
+            "Key",
+            "RefreshCw",
+            "Trash2",
+            "ExternalLink",
+            "Code2",
+            "Clock",
+            "CheckCircle2",
+            "AlertCircle",
+            "Loader2"
+          ]
+        },
+        {
+          "source": "../lib/api.js",
+          "specifiers": [
+            "api"
+          ]
+        },
+        {
+          "source": "../lib/utils.js",
+          "specifiers": [
+            "timeAgo"
+          ]
+        }
+      ],
+      "exports": [
+        "ReposPage"
+      ],
+      "totalLines": 280,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/pages/SettingsPage.jsx": {
+      "filePath": "packages/client/src/pages/SettingsPage.jsx",
+      "contentHash": "44d989431f8e7d97607e78fd993d2bea51b8511bf2b734dffc0e26cc7f361ab3",
+      "functions": [
+        {
+          "name": "SettingsPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 150
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "../components/layout/Header.jsx",
+          "specifiers": [
+            "Header"
+          ]
+        },
+        {
+          "source": "../components/ui/Button.jsx",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "../components/ui/Input.jsx",
+          "specifiers": [
+            "Input"
+          ]
+        },
+        {
+          "source": "../components/ui/Badge.jsx",
+          "specifiers": [
+            "Badge"
+          ]
+        },
+        {
+          "source": "../context/AuthContext.jsx",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "User",
+            "Building",
+            "Key",
+            "CreditCard",
+            "Shield",
+            "Save",
+            "Check",
+            "Crown",
+            "Zap",
+            "Infinity"
+          ]
+        }
+      ],
+      "exports": [
+        "SettingsPage"
+      ],
+      "totalLines": 195,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/src/pages/SignupPage.jsx": {
+      "filePath": "packages/client/src/pages/SignupPage.jsx",
+      "contentHash": "56ac2fc743edc83212b8e6e3c1c259da55d2c0d723b08be3b85d0e8d9abfdefb",
+      "functions": [
+        {
+          "name": "SignupPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 155
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useNavigate"
+          ]
+        },
+        {
+          "source": "../context/AuthContext.jsx",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../components/ui/Button.jsx",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "../components/ui/Input.jsx",
+          "specifiers": [
+            "Input"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "User",
+            "Mail",
+            "Lock",
+            "Building",
+            "Brain",
+            "ArrowRight"
+          ]
+        }
+      ],
+      "exports": [
+        "SignupPage"
+      ],
+      "totalLines": 163,
+      "hasStructuralAnalysis": true
+    },
+    "packages/client/vite.config.js": {
+      "filePath": "packages/client/vite.config.js",
+      "contentHash": "48cbe350b2e1767936e6684acf3cdcce531f2bcaf4094553f7772cdaee607b3b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vite",
+          "specifiers": [
+            "defineConfig"
+          ]
+        },
+        {
+          "source": "@vitejs/plugin-react",
+          "specifiers": [
+            "react"
+          ]
+        },
+        {
+          "source": "@tailwindcss/vite",
+          "specifiers": [
+            "tailwindcss"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/Dockerfile": {
+      "filePath": "packages/server/Dockerfile",
+      "contentHash": "ef8d98f640a048169ab326d00ec2c8a1e6ba5b531b36b995030ec439b87ddb44",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/package.json": {
+      "filePath": "packages/server/package.json",
+      "contentHash": "0afef096da3cbd2c3b5965796a469dfaf9d51e1710f1384363f49c9d7c2d1972",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/config/db.js": {
+      "filePath": "packages/server/src/config/db.js",
+      "contentHash": "2a51ca25433dc7d4fdadf0b84aa24632e942425e725039f70e3aa49f2dd0d330",
+      "functions": [
+        {
+          "name": "connectDB",
+          "params": [],
+          "exported": false,
+          "lineCount": 55
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "mongoose",
+          "specifiers": [
+            "mongoose"
+          ]
+        },
+        {
+          "source": "./env.js",
+          "specifiers": [
+            "env"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 68,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/config/env.js": {
+      "filePath": "packages/server/src/config/env.js",
+      "contentHash": "b4acfccb2f747d50c733896b15d5b0483e3133535064cb31daf162260125d65c",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "dotenv"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/config/redis.js": {
+      "filePath": "packages/server/src/config/redis.js",
+      "contentHash": "90cde9f354fd17e0db3254f6fa6008fc31c3ea5fa644c54574f6af4b1b3f9122",
+      "functions": [
+        {
+          "name": "getRedis",
+          "params": [],
+          "exported": false,
+          "lineCount": 36
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "ioredis",
+          "specifiers": [
+            "Redis"
+          ]
+        },
+        {
+          "source": "./env.js",
+          "specifiers": [
+            "env"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 45,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/index.js": {
+      "filePath": "packages/server/src/index.js",
+      "contentHash": "13bc07c040ec38b00f4d94bbcaabd43e754bf4bf3bf47e0d58c87d209abc2af9",
+      "functions": [
+        {
+          "name": "start",
+          "params": [],
+          "exported": false,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "express",
+          "specifiers": [
+            "express"
+          ]
+        },
+        {
+          "source": "cors",
+          "specifiers": [
+            "cors"
+          ]
+        },
+        {
+          "source": "helmet",
+          "specifiers": [
+            "helmet"
+          ]
+        },
+        {
+          "source": "morgan",
+          "specifiers": [
+            "morgan"
+          ]
+        },
+        {
+          "source": "./config/env.js",
+          "specifiers": [
+            "env"
+          ]
+        },
+        {
+          "source": "./config/db.js",
+          "specifiers": [
+            "connectDB"
+          ]
+        },
+        {
+          "source": "./middleware/errorHandler.js",
+          "specifiers": [
+            "errorHandler"
+          ]
+        },
+        {
+          "source": "./middleware/rateLimit.js",
+          "specifiers": [
+            "apiLimiter"
+          ]
+        },
+        {
+          "source": "./routes/auth.routes.js",
+          "specifiers": [
+            "authRoutes"
+          ]
+        },
+        {
+          "source": "./routes/repo.routes.js",
+          "specifiers": [
+            "repoRoutes"
+          ]
+        },
+        {
+          "source": "./routes/query.routes.js",
+          "specifiers": [
+            "queryRoutes"
+          ]
+        },
+        {
+          "source": "./routes/admin.routes.js",
+          "specifiers": [
+            "adminRoutes"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 90,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/middleware/auth.js": {
+      "filePath": "packages/server/src/middleware/auth.js",
+      "contentHash": "c6ab91fb31ddcda88a4878fd5b51c441b8dd49a6a4006183956e94b5c2836be0",
+      "functions": [
+        {
+          "name": "authMiddleware",
+          "params": [
+            "req",
+            "res",
+            "next"
+          ],
+          "exported": false,
+          "lineCount": 43
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "jsonwebtoken",
+          "specifiers": [
+            "jwt"
+          ]
+        },
+        {
+          "source": "../models/User.js",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "../config/env.js",
+          "specifiers": [
+            "env"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 50,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/middleware/errorHandler.js": {
+      "filePath": "packages/server/src/middleware/errorHandler.js",
+      "contentHash": "1dcdcb434e1805a0a2d9c0388970cfcb54fefb3147ba340e85806a98c94a71f6",
+      "functions": [
+        {
+          "name": "errorHandler",
+          "params": [
+            "err",
+            "req",
+            "res",
+            "_next"
+          ],
+          "exported": false,
+          "lineCount": 36
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/middleware/rateLimit.js": {
+      "filePath": "packages/server/src/middleware/rateLimit.js",
+      "contentHash": "b5070faf222253b2e9f5574edd773c8dd846d63386b3dbbdbdcce94553758eb8",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "express-rate-limit",
+          "specifiers": [
+            "rateLimit"
+          ]
+        }
+      ],
+      "exports": [
+        "apiLimiter",
+        "authLimiter",
+        "queryLimiter"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/models/CodeChunk.js": {
+      "filePath": "packages/server/src/models/CodeChunk.js",
+      "contentHash": "a2695f63ff54a31d80185c28d83afeef26b9d6e0f4bd9db4e33697c6eb76ee88",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "mongoose",
+          "specifiers": [
+            "mongoose"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 69,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/models/Organization.js": {
+      "filePath": "packages/server/src/models/Organization.js",
+      "contentHash": "b91fb91242fb6ff0bf0dd417e2a2b05fa3944c01490a01adf6ac495875a373d7",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "mongoose",
+          "specifiers": [
+            "mongoose"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 56,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/models/QueryLog.js": {
+      "filePath": "packages/server/src/models/QueryLog.js",
+      "contentHash": "e4f59d092c30d8ebe78fd9e716a88282a732a976e3d0867f7f7a551ccc9611e1",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "mongoose",
+          "specifiers": [
+            "mongoose"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/models/Repository.js": {
+      "filePath": "packages/server/src/models/Repository.js",
+      "contentHash": "62e1784581c179edbbe41dbef29064a742e2e0789c79bc4923e394c81d13458f",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "mongoose",
+          "specifiers": [
+            "mongoose"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 67,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/models/User.js": {
+      "filePath": "packages/server/src/models/User.js",
+      "contentHash": "ba6b2ee08aa19766a2dd1ecb3f5a13361b9f4fc62e2639717d02771029e08796",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "mongoose",
+          "specifiers": [
+            "mongoose"
+          ]
+        },
+        {
+          "source": "bcryptjs",
+          "specifiers": [
+            "bcrypt"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 71,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/routes/admin.routes.js": {
+      "filePath": "packages/server/src/routes/admin.routes.js",
+      "contentHash": "d98c0c1a557778b8e55583afe5f5c84cfac88a5fe7915ea517b9a98f8769cfce",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "express",
+          "specifiers": [
+            "Router"
+          ]
+        },
+        {
+          "source": "../middleware/auth.js",
+          "specifiers": [
+            "authMiddleware"
+          ]
+        },
+        {
+          "source": "../models/Repository.js",
+          "specifiers": [
+            "Repository"
+          ]
+        },
+        {
+          "source": "../models/CodeChunk.js",
+          "specifiers": [
+            "CodeChunk"
+          ]
+        },
+        {
+          "source": "../models/QueryLog.js",
+          "specifiers": [
+            "QueryLog"
+          ]
+        },
+        {
+          "source": "../models/User.js",
+          "specifiers": [
+            "User"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 58,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/routes/auth.routes.js": {
+      "filePath": "packages/server/src/routes/auth.routes.js",
+      "contentHash": "ceb9665d929595b0337b42f35f962111fe3f01a2b937e89f3662f82768c4ca1c",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "express",
+          "specifiers": [
+            "Router"
+          ]
+        },
+        {
+          "source": "../services/auth.service.js",
+          "specifiers": [
+            "AuthService"
+          ]
+        },
+        {
+          "source": "../middleware/auth.js",
+          "specifiers": [
+            "authMiddleware"
+          ]
+        },
+        {
+          "source": "../middleware/rateLimit.js",
+          "specifiers": [
+            "authLimiter"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 77,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/routes/query.routes.js": {
+      "filePath": "packages/server/src/routes/query.routes.js",
+      "contentHash": "f0dd568dfec1342674266e315cd44639f4415695ffcd6555dc21f45f7f4c8081",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "express",
+          "specifiers": [
+            "Router"
+          ]
+        },
+        {
+          "source": "../middleware/auth.js",
+          "specifiers": [
+            "authMiddleware"
+          ]
+        },
+        {
+          "source": "../middleware/rateLimit.js",
+          "specifiers": [
+            "queryLimiter"
+          ]
+        },
+        {
+          "source": "../services/query.service.js",
+          "specifiers": [
+            "QueryService"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 64,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/routes/repo.routes.js": {
+      "filePath": "packages/server/src/routes/repo.routes.js",
+      "contentHash": "2b51dc50fce293cb1e6bad0e07b95c5728f6da71c3c7ea055dc5ebb9de035884",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "express",
+          "specifiers": [
+            "Router"
+          ]
+        },
+        {
+          "source": "bullmq",
+          "specifiers": [
+            "Queue"
+          ]
+        },
+        {
+          "source": "../middleware/auth.js",
+          "specifiers": [
+            "authMiddleware"
+          ]
+        },
+        {
+          "source": "../models/Repository.js",
+          "specifiers": [
+            "Repository"
+          ]
+        },
+        {
+          "source": "../models/Organization.js",
+          "specifiers": [
+            "Organization"
+          ]
+        },
+        {
+          "source": "../models/CodeChunk.js",
+          "specifiers": [
+            "CodeChunk"
+          ]
+        },
+        {
+          "source": "../services/ingestion.service.js",
+          "specifiers": [
+            "IngestionService"
+          ]
+        },
+        {
+          "source": "../config/redis.js",
+          "specifiers": [
+            "getRedis"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 228,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/services/auth.service.js": {
+      "filePath": "packages/server/src/services/auth.service.js",
+      "contentHash": "65456c291083143bb1008b24827b36b70eb546269da5a6f260fd8340cec4f31b",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AuthService",
+          "methods": [
+            "register",
+            "login",
+            "getProfile",
+            "generateToken"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 96
+        }
+      ],
+      "imports": [
+        {
+          "source": "jsonwebtoken",
+          "specifiers": [
+            "jwt"
+          ]
+        },
+        {
+          "source": "../models/User.js",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "../models/Organization.js",
+          "specifiers": [
+            "Organization"
+          ]
+        },
+        {
+          "source": "../config/env.js",
+          "specifiers": [
+            "env"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 104,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/services/chunker.service.js": {
+      "filePath": "packages/server/src/services/chunker.service.js",
+      "contentHash": "6bb2fb1f90456463e2b8b1bab88c4406560bb55375b4d880bf2fef73ed2a3b82",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ChunkerService",
+          "methods": [
+            "chunkCode",
+            "extractJavaScriptUnits",
+            "extractPythonUnits",
+            "extractGoUnits",
+            "extractJavaUnits",
+            "recursiveSplit",
+            "extractImports"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 358
+        }
+      ],
+      "imports": [],
+      "exports": [],
+      "totalLines": 369,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/services/embedding.service.js": {
+      "filePath": "packages/server/src/services/embedding.service.js",
+      "contentHash": "24c7a14401fcd8dda105c501859d925e76876b4584aaa4bda13232587c8b6b6e",
+      "functions": [],
+      "classes": [
+        {
+          "name": "EmbeddingService",
+          "methods": [
+            "getClient",
+            "embedText",
+            "embedBatch",
+            "embedQuery"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 81
+        }
+      ],
+      "imports": [
+        {
+          "source": "@google/genai",
+          "specifiers": [
+            "GoogleGenAI"
+          ]
+        },
+        {
+          "source": "../config/env.js",
+          "specifiers": [
+            "env"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 87,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/services/github.service.js": {
+      "filePath": "packages/server/src/services/github.service.js",
+      "contentHash": "fd665ad8304c3771108205ba7ce4b9d07ddb323b95a144a19b7f976a4e65f3d7",
+      "functions": [],
+      "classes": [
+        {
+          "name": "GitHubService",
+          "methods": [
+            "constructor",
+            "getRepoTree",
+            "getFileContent",
+            "getRepoInfo",
+            "getLanguages",
+            "getRecentCommits",
+            "getPullRequests",
+            "shouldProcessFile",
+            "detectLanguage"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 219
+        }
+      ],
+      "imports": [
+        {
+          "source": "octokit",
+          "specifiers": [
+            "Octokit"
+          ]
+        },
+        {
+          "source": "../config/env.js",
+          "specifiers": [
+            "env"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 225,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/services/infra.service.js": {
+      "filePath": "packages/server/src/services/infra.service.js",
+      "contentHash": "08e465b26d9674c76467955c641de694f1fde18828824ecf12ca7b9a81ebc7f1",
+      "functions": [],
+      "classes": [
+        {
+          "name": "InfraService",
+          "methods": [
+            "parse",
+            "parseDockerfile",
+            "parseDockerCompose",
+            "isKubernetesManifest",
+            "parseKubernetes",
+            "parseNginxConfig"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 260
+        }
+      ],
+      "imports": [],
+      "exports": [],
+      "totalLines": 268,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/services/ingestion.service.js": {
+      "filePath": "packages/server/src/services/ingestion.service.js",
+      "contentHash": "9d2c40ecae6c984c519dcde62ea3826b368aab67976835b082086fedf3eafc9f",
+      "functions": [],
+      "classes": [
+        {
+          "name": "IngestionService",
+          "methods": [
+            "ingestRepository"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 187
+        }
+      ],
+      "imports": [
+        {
+          "source": "./github.service.js",
+          "specifiers": [
+            "GitHubService"
+          ]
+        },
+        {
+          "source": "./chunker.service.js",
+          "specifiers": [
+            "ChunkerService"
+          ]
+        },
+        {
+          "source": "./infra.service.js",
+          "specifiers": [
+            "InfraService"
+          ]
+        },
+        {
+          "source": "./embedding.service.js",
+          "specifiers": [
+            "EmbeddingService"
+          ]
+        },
+        {
+          "source": "../models/Repository.js",
+          "specifiers": [
+            "Repository"
+          ]
+        },
+        {
+          "source": "../models/CodeChunk.js",
+          "specifiers": [
+            "CodeChunk"
+          ]
+        },
+        {
+          "source": "../models/Organization.js",
+          "specifiers": [
+            "Organization"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 198,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/services/query.service.js": {
+      "filePath": "packages/server/src/services/query.service.js",
+      "contentHash": "34bd325a1fb092aef551ee5e9db3d59cf7f7694709e79fce11422f09dc3d51de",
+      "functions": [],
+      "classes": [
+        {
+          "name": "QueryService",
+          "methods": [
+            "ask",
+            "vectorSearch",
+            "textFallbackSearch",
+            "buildContext",
+            "generateAnswer"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 187
+        }
+      ],
+      "imports": [
+        {
+          "source": "@google/genai",
+          "specifiers": [
+            "GoogleGenAI"
+          ]
+        },
+        {
+          "source": "../models/CodeChunk.js",
+          "specifiers": [
+            "CodeChunk"
+          ]
+        },
+        {
+          "source": "../models/QueryLog.js",
+          "specifiers": [
+            "QueryLog"
+          ]
+        },
+        {
+          "source": "./embedding.service.js",
+          "specifiers": [
+            "EmbeddingService"
+          ]
+        },
+        {
+          "source": "../config/env.js",
+          "specifiers": [
+            "env"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 196,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/src/workers/ingestion.worker.js": {
+      "filePath": "packages/server/src/workers/ingestion.worker.js",
+      "contentHash": "0446a7f70733176d07b13e2e3382f60b1e623e8a115ed2ce91c3ebfc190ea7bc",
+      "functions": [
+        {
+          "name": "startIngestionWorker",
+          "params": [],
+          "exported": true,
+          "lineCount": 54
+        },
+        {
+          "name": "stopIngestionWorker",
+          "params": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "bullmq",
+          "specifiers": [
+            "Worker"
+          ]
+        },
+        {
+          "source": "../config/redis.js",
+          "specifiers": [
+            "getRedis"
+          ]
+        },
+        {
+          "source": "../config/db.js",
+          "specifiers": [
+            "connectDB"
+          ]
+        },
+        {
+          "source": "../services/ingestion.service.js",
+          "specifiers": [
+            "IngestionService"
+          ]
+        }
+      ],
+      "exports": [
+        "startIngestionWorker",
+        "stopIngestionWorker"
+      ],
+      "totalLines": 76,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/test-e2e.js": {
+      "filePath": "packages/server/test-e2e.js",
+      "contentHash": "98dff1eba5491e662928199eb2f30705a782117427975824172b343e44dbc1b8",
+      "functions": [
+        {
+          "name": "request",
+          "params": [
+            "method",
+            "path"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "test",
+          "params": [
+            "name",
+            "condition"
+          ],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "mongodb-memory-server",
+          "specifiers": [
+            "MongoMemoryServer"
+          ]
+        },
+        {
+          "source": "mongoose",
+          "specifiers": [
+            "mongoose"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 449,
+      "hasStructuralAnalysis": true
+    },
+    "packages/server/test-full-e2e.js": {
+      "filePath": "packages/server/test-full-e2e.js",
+      "contentHash": "87badd5c7de5123b2e07e40c5ad43da20e1a3ccca32dfa5df03080882f866092",
+      "functions": [
+        {
+          "name": "request",
+          "params": [
+            "method",
+            "path"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "test",
+          "params": [
+            "name",
+            "condition"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "sleep",
+          "params": [
+            "ms"
+          ],
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "dotenv"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 313,
+      "hasStructuralAnalysis": true
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "71467e7e3306590246139a67fcb709091722c629ec6f5f926f877656089d1dc4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 113,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

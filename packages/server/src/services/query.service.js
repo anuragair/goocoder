@@ -112,14 +112,76 @@ RULES:
     } catch (error) {
       console.error('Vector search failed:', error.message);
 
-      // Fallback: if vector search index isn't configured yet,
-      // do a basic text search as a degraded fallback
-      if (error.message.includes('vector_index') || error.codeName === 'InvalidPipelineOperator') {
-        console.warn('⚠️  Vector search index not configured. Using text fallback.');
-        return this.textFallbackSearch(organizationId, repositoryIds);
+      // Fallback: if vector search index isn't configured yet, or is only allowed in Atlas (local Mongo),
+      // do a local vector similarity search as a high-quality fallback
+      if (
+        error.message.includes('vector_index') ||
+        error.message.toLowerCase().includes('atlas') ||
+        error.codeName === 'InvalidPipelineOperator'
+      ) {
+        console.warn('⚠️  Vector search index not configured or not on MongoDB Atlas. Using local vector similarity fallback.');
+        return this.localVectorSearch(queryEmbedding, organizationId, repositoryIds);
       }
 
       throw error;
+    }
+  }
+
+  /**
+   * Fallback in-memory vector search when Atlas Vector Search isn't available
+   */
+  static async localVectorSearch(queryEmbedding, organizationId, repositoryIds = []) {
+    try {
+      const filter = { organizationId };
+      if (repositoryIds.length > 0) {
+        filter.repositoryId = { $in: repositoryIds };
+      }
+
+      // Load chunks from database (include embedding)
+      const chunks = await CodeChunk.find(filter)
+        .select('filePath language chunkType name content summary metadata +embedding')
+        .lean();
+
+      if (chunks.length === 0) {
+        return [];
+      }
+
+      // Local Cosine Similarity helper
+      const cosineSimilarity = (vecA, vecB) => {
+        if (!vecA || !vecB || vecA.length === 0 || vecA.length !== vecB.length) return 0;
+        let dotProduct = 0;
+        let normA = 0;
+        let normB = 0;
+        for (let i = 0; i < vecA.length; i++) {
+          dotProduct += vecA[i] * vecB[i];
+          normA += vecA[i] * vecA[i];
+          normB += vecB[i] * vecB[i];
+        }
+        if (normA === 0 || normB === 0) return 0;
+        return dotProduct / (Math.sqrt(normA) * Math.sqrt(normB));
+      };
+
+      // Score and rank chunks
+      const scoredChunks = chunks
+        .map((chunk) => {
+          const score = cosineSimilarity(queryEmbedding, chunk.embedding);
+          // Delete embedding before returning
+          delete chunk.embedding;
+          return {
+            ...chunk,
+            score,
+          };
+        });
+
+      // Sort descending
+      scoredChunks.sort((a, b) => b.score - a.score);
+
+      // Return top-K
+      return scoredChunks.slice(0, this.TOP_K);
+    } catch (err) {
+      console.error('Local vector search fallback failed:', err.message);
+      // Degrade to original simple text find
+      return this.textFallbackSearch(organizationId, repositoryIds);
     }
   }
 
@@ -163,12 +225,37 @@ RULES:
   }
 
   /**
-   * Generate answer using Gemini LLM
+   * Generate answer using Gemini or OpenAI LLM
    */
   static async generateAnswer(query, context) {
-    const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
+    const provider = env.AI_PROVIDER || 'gemini';
 
-    const prompt = `${this.SYSTEM_PROMPT}
+    try {
+      if (provider === 'openai') {
+        const { default: OpenAI } = await import('openai');
+        if (!env.OPENAI_API_KEY) {
+          throw new Error('OPENAI_API_KEY is not configured.');
+        }
+        const openai = new OpenAI({ apiKey: env.OPENAI_API_KEY });
+        const model = env.LLM_MODEL || 'gpt-4o-mini';
+
+        const result = await openai.chat.completions.create({
+          model,
+          messages: [
+            { role: 'system', content: this.SYSTEM_PROMPT },
+            {
+              role: 'user',
+              content: `--- CODEBASE CONTEXT ---\n${context}\n--- END CONTEXT ---\n\nUSER QUESTION: ${query}\n\nProvide a helpful, well-structured answer based ONLY on the context above.`,
+            },
+          ],
+        });
+
+        return result.choices[0].message.content;
+      } else {
+        const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
+        const model = env.LLM_MODEL || this.LLM_MODEL;
+
+        const prompt = `${this.SYSTEM_PROMPT}
 
 --- CODEBASE CONTEXT ---
 ${context}
@@ -178,16 +265,16 @@ USER QUESTION: ${query}
 
 Provide a helpful, well-structured answer based ONLY on the context above.`;
 
-    try {
-      const result = await ai.models.generateContent({
-        model: this.LLM_MODEL,
-        contents: prompt,
-      });
+        const result = await ai.models.generateContent({
+          model,
+          contents: prompt,
+        });
 
-      return result.text;
+        return result.text;
+      }
     } catch (error) {
-      console.error('LLM generation failed:', error.message);
-      return 'I encountered an error while generating a response. Please try again.';
+      console.error(`${provider.toUpperCase()} LLM generation failed:`, error.message);
+      return `I encountered an error while generating a response from ${provider}. Please check the server configuration and try again.`;
     }
   }
 }

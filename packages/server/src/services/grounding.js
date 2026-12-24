@@ -2,6 +2,7 @@ import { GoogleGenAI } from '@google/genai';
 import OpenAI from 'openai';
 import env from '../config/env.js';
 import { digest, fail } from './access.js';
+import { providers } from './providers.js';
 
 export const instructions = [
   'Write technical handover documentation using only the provided evidence.',
@@ -13,9 +14,8 @@ export const instructions = [
 ].join(' ');
 
 export function manifest(personal) {
-  const openai = env.AI_PROVIDER === 'openai';
   const local = env.hosted || (env.NODE_ENV !== 'production' && process.env.LOCAL_INDEX === 'true');
-  const model = env.LLM_MODEL || (openai ? 'gpt-4o-mini' : 'gemini-2.5-flash');
+  const model = env.LLM_MODEL || providers[env.AI_PROVIDER].model;
   return {
     provider: personal?.provider || (local ? 'local' : env.AI_PROVIDER),
     model: personal?.model || (local ? 'source-extract-v1' : model),

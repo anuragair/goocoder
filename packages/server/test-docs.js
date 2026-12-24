@@ -11,7 +11,20 @@ import CodeChunk from './src/models/CodeChunk.js';
 import Embedding from './src/services/embedding.service.js';
 import { processDraft } from './src/services/documentation.js';
 import { personalProvider } from './src/services/providers.js';
-import { generate } from './src/services/grounding.js';
+import { generate, manifest } from './src/services/grounding.js';
+import env from './src/config/env.js';
+
+test('Gemini uses Flash-Lite by default and respects server and personal overrides', t => {
+  const previous = { ...env };
+  t.after(() => Object.assign(env, previous));
+  Object.assign(env, { AI_PROVIDER: 'gemini', LLM_MODEL: '', NODE_ENV: 'production', hosted: false });
+  assert.equal(manifest().model, 'gemini-3.1-flash-lite');
+  env.LLM_MODEL = 'server-override';
+  assert.equal(manifest().model, 'server-override');
+  env.hosted = true;
+  assert.equal(manifest().provider, 'local');
+  assert.equal(manifest({ provider: 'gemini', model: 'personal-override' }).model, 'personal-override');
+});
 
 test('citation repair, fail closed and abstention', async () => {
   const source = [{ id: 'E1', metadata: { linesStart: 1, linesEnd: 1 }, content: 'hello' }];
@@ -49,12 +62,15 @@ test('personal credentials, snapshot drafts, access and review concurrency', asy
   const { data: other } = await register('two@example.org');
   const user = owner.token;
   const key = randomBytes(32).toString('hex');
+  const initial = await api(user, '/v1/providers');
+  assert.equal(initial.providers.find(p => p.id === 'gemini').model, 'gemini-3.1-flash-lite');
   for (const id of ['openai', 'gemini', 'anthropic']) {
     await api(user, '/v1/providers/' + id, 'PUT', { key }, 204);
     const prefs = await api(user, '/v1/providers');
     assert.equal(prefs.active, id);
     assert.equal(JSON.stringify(prefs).includes(key), false);
     assert.equal((await personalProvider(owner.user._id)).key, key);
+    if (id === 'gemini') assert.equal((await personalProvider(owner.user._id)).model, 'gemini-3.1-flash-lite');
   }
   assert.equal((await api(other.token, '/v1/providers')).active, null);
   assert(!JSON.stringify(await mongoose.model('ProviderPreferences').find()).includes(key));

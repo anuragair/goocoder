@@ -2,6 +2,8 @@
 
 ## Setup
 
+New Gemini configurations use `gemini-3.1-flash-lite`. An existing personal selection keeps its saved model ID. To switch, choose **Replace key** in Settings, enter the new model ID and key, and click **Save and use**. Self-hosted servers can set `LLM_MODEL` to override the server default.
+
 1. Finish [repository indexing](phase-2-indexing.md). Run MongoDB and Redis.
 2. Generate a persistent secret with `openssl rand -hex 32` and set `PROVIDER_ENCRYPTION_KEY` in the API and worker environments. Use the same value on every instance. Keep it separate from database backups. Changing it without migrating records requires users to re-enter their keys. Leave the setting empty to disable saving credentials on a fresh installation.
 3. Run `npm run dev`. Use HTTPS outside localhost. Exclude request bodies and provider headers from logs and tracing.

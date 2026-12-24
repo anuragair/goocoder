@@ -4,7 +4,7 @@ import { fail } from './access.js';
 
 export const providers = {
   openai: { label: 'OpenAI', model: 'gpt-4o-mini' },
-  gemini: { label: 'Google Gemini', model: 'gemini-2.5-flash' },
+  gemini: { label: 'Google Gemini', model: 'gemini-3.1-flash-lite' },
   anthropic: { label: 'Anthropic', model: 'claude-sonnet-5-5' },
 };
 

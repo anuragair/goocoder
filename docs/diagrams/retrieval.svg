@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 478" width="1140" height="478" role="img" aria-labelledby="title desc">
+  <title id="title">How RepoBrain chooses citations</title>
+  <desc id="desc">Workspace grants restrict search to authorized snapshots. Keyword and vector rankings are merged by reciprocal rank fusion. The selected excerpts feed source extraction or a model. The UI resolves evidence IDs to commit-pinned GitHub links.</desc>
+  <defs>
+    <style>
+      text{font-family:Inter,Arial,sans-serif;fill:#f3f6ff}
+      .cap{font:600 15px monospace;letter-spacing:1.6px;fill:#88e9ed}
+      .name{font-size:22px;font-weight:700}
+      .sub{font-size:17px;fill:#bac7e4}
+      .box{fill:#161e35;stroke:#384969;stroke-width:1.5}
+      .arrow{fill:none;stroke:#9daffd;stroke-width:2.5;marker-end:url(#tip)}
+    </style>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path fill="#9daffd" d="M0 0 10 5 0 10Z"/>
+    </marker>
+  </defs>
+  <rect width="1140" height="478" rx="20" fill="#090e1c"/>
+  <text class="cap" x="37" y="42">REPOBRAIN   /   FROM QUESTION TO CITATION</text>
+  <path class="arrow" d="M318 155H365V109H417"/>
+  <path class="arrow" d="M365 155V207H417"/>
+  <path class="arrow" d="M718 109H761V155H809"/>
+  <path d="M718 207H761V155" fill="none" stroke="#9daffd" stroke-width="2.5"/>
+  <path class="arrow" d="M959 231V294"/>
+  <path class="arrow" d="M814 365H724"/>
+  <path class="arrow" d="M422 365H324"/>
+  <g transform="translate(36 79)">
+    <rect class="box" width="282" height="152" rx="13"/>
+    <text class="cap" x="20" y="31">01   /   AUTHORIZE</text>
+    <text class="name" x="20" y="69">Select snapshots</text>
+    <text class="sub" x="20" y="103">Workspace membership</text>
+    <text class="sub" x="20" y="128">and repository grants</text>
+  </g>
+  <g transform="translate(422 67)">
+    <rect class="box" width="296" height="82" rx="13"/>
+    <text class="name" x="20" y="33">Keyword ranking</text>
+    <text class="sub" x="20" y="60">Path, symbol and content</text>
+    <rect class="box" y="99" width="296" height="82" rx="13"/>
+    <text class="name" x="20" y="132">Vector ranking</text>
+    <text class="sub" x="20" y="159">Cosine similarity</text>
+  </g>
+  <g transform="translate(814 79)">
+    <rect class="box" width="290" height="152" rx="13"/>
+    <text class="cap" x="20" y="31">02   /   COMBINE</text>
+    <text class="name" x="20" y="69">Reciprocal rank fusion</text>
+    <text class="sub" x="20" y="103">Merge both ranked lists</text>
+    <text class="sub" x="20" y="128">and remove overlaps</text>
+  </g>
+  <g transform="translate(814 299)">
+    <rect class="box" width="290" height="139" rx="13"/>
+    <text class="cap" x="20" y="31">03   /   BOUND CONTEXT</text>
+    <text class="name" x="20" y="69">Assign evidence IDs</text>
+    <text class="sub" x="20" y="100">Up to 10 chunks within</text>
+    <text class="sub" x="20" y="123">12,000 source characters</text>
+  </g>
+  <g transform="translate(422 299)">
+    <rect class="box" width="296" height="139" rx="13"/>
+    <text class="cap" x="20" y="31">04   /   RESPOND</text>
+    <text class="name" x="20" y="69">Extract or generate</text>
+    <text class="sub" x="20" y="100">Model citations must match</text>
+    <text class="sub" x="20" y="123">the supplied evidence IDs</text>
+  </g>
+  <g transform="translate(36 299)">
+    <rect fill="#1b2144" stroke="#818cf8" stroke-width="1.6" width="282" height="139" rx="13"/>
+    <text class="cap" x="20" y="31">05   /   VERIFY</text>
+    <text class="name" x="20" y="69">Open the source</text>
+    <text class="sub" x="20" y="100">Review each claim against</text>
+    <text class="sub" x="20" y="123">the exact commit and lines</text>
+  </g>
+</svg>

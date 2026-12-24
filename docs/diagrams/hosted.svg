@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 538" width="1140" height="538" role="img" aria-labelledby="title desc">
+  <title id="title">RepoBrain hosted architecture</title>
+  <desc id="desc">The browser can inspect public GitHub metadata directly. Authorized workspace requests go through Express. The API and background tasks share Turso storage. Indexing fetches a pinned commit from GitHub. Writing uses optional model providers.</desc>
+  <defs>
+    <style>
+      text{font-family:Inter,Arial,sans-serif;fill:#f3f6ff}
+      .cap{font:600 15px monospace;letter-spacing:1.6px;fill:#88e9ed}
+      .name{font-size:23px;font-weight:700}
+      .sub{font-size:17px;fill:#bac7e4}
+      .box{fill:#161e35;stroke:#384969;stroke-width:1.5}
+      .arrow{fill:none;stroke:#9daffd;stroke-width:2.5;marker-end:url(#tip)}
+      .label{font-size:15px;fill:#c0caed}
+    </style>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path fill="#9daffd" d="M0 0 10 5 0 10Z"/>
+    </marker>
+  </defs>
+  <rect width="1140" height="538" rx="20" fill="#090e1c"/>
+  <text class="cap" x="37" y="42">REPOBRAIN   /   HOSTED ARCHITECTURE</text>
+  <text class="label" x="1101" y="42" text-anchor="end">Solid lines show requests · Dashed lines show optional calls</text>
+  <path class="arrow" d="M321 144H422"/>
+  <path class="arrow" d="M714 144H815"/>
+  <path class="arrow" d="M179 208V330"/>
+  <path class="arrow" d="M570 208V330"/>
+  <path class="arrow" d="M889 208V289H765 M755 289H651V330"/>
+  <path class="arrow" d="M839 208V244H765 M755 244H575 M565 244H261V330"/>
+  <path class="arrow" d="M1007 208V330" stroke-dasharray="7 5"/>
+  <path class="arrow" d="M714 181H760V404H815" stroke-dasharray="7 5"/>
+  <text class="label" text-anchor="middle" x="372" y="129">HTTPS</text>
+  <text class="label" text-anchor="middle" x="766" y="129">Schedule</text>
+  <text class="label" x="165" y="278" text-anchor="end">Inspect tree</text>
+  <text class="label" x="277" y="232">Read commit and files</text>
+  <text class="label" x="555" y="279" text-anchor="end">Read / write</text>
+  <text class="label" x="747" y="277" text-anchor="end">Save progress</text>
+  <text class="label" x="993" y="275" text-anchor="end">Draft</text>
+  <text class="label" x="789" y="391" text-anchor="middle">Q&amp;A</text>
+  <g transform="translate(36 80)">
+    <rect class="box" width="285" height="128" rx="13"/>
+    <text class="cap" x="20" y="29">CLIENT</text>
+    <text class="name" x="20" y="65">React web app</text>
+    <text class="sub" x="20" y="99">Inspector and workspace</text>
+  </g>
+  <g transform="translate(427 80)">
+    <rect fill="#1b2144" stroke="#818cf8" stroke-width="1.6" width="287" height="128" rx="13"/>
+    <text class="cap" x="20" y="29">VERCEL FUNCTION</text>
+    <text class="name" x="20" y="65">Express API</text>
+    <text class="sub" x="20" y="99">Sessions and permissions</text>
+  </g>
+  <g transform="translate(820 80)">
+    <rect class="box" width="284" height="128" rx="13"/>
+    <text class="cap" x="20" y="29">BACKGROUND TASKS</text>
+    <text class="name" x="20" y="65">Index and draft</text>
+    <text class="sub" x="20" y="99">waitUntil and job leases</text>
+  </g>
+  <g transform="translate(36 335)">
+    <rect class="box" width="285" height="151" rx="13"/>
+    <text class="cap" x="20" y="30">SOURCE</text>
+    <text class="name" x="20" y="66">GitHub</text>
+    <text class="sub" x="20" y="100">Public repositories</text>
+    <text class="sub" x="20" y="125">Commit SHA and file tree</text>
+  </g>
+  <g transform="translate(427 335)">
+    <rect class="box" width="287" height="151" rx="13"/>
+    <text class="cap" x="20" y="30">PERSISTENCE</text>
+    <text class="name" x="20" y="66">Turso / libSQL</text>
+    <text class="sub" x="20" y="100">Snapshots, drafts, reviews</text>
+    <text class="sub" x="20" y="125">and accepted deliveries</text>
+  </g>
+  <g transform="translate(820 335)">
+    <rect class="box" width="284" height="151" rx="13"/>
+    <text class="cap" x="20" y="30">OPTIONAL GENERATION</text>
+    <text class="name" x="20" y="66">Model provider</text>
+    <text class="sub" x="20" y="100">OpenAI, Google Gemini</text>
+    <text class="sub" x="20" y="125">or Anthropic</text>
+  </g>
+</svg>

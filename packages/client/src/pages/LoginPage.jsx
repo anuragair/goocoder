@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import Button from '../components/ui/Button.jsx';
 import Input from '../components/ui/Input.jsx';
@@ -11,7 +11,7 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuth();
-  const navigate = useNavigate();
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -20,7 +20,7 @@ export default function LoginPage() {
 
     try {
       await login(email, password);
-      navigate('/dashboard');
+
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed. Please try again.');
     } finally {
@@ -56,8 +56,8 @@ export default function LoginPage() {
           <div className="mt-10 space-y-4">
             {[
               'AI-powered codebase Q&A',
-              'GitHub & GitLab integration',
-              'Infrastructure context awareness',
+              'Commit-pinned GitHub indexing',
+              'Client handover and acceptance',
             ].map((feat, i) => (
               <div key={i} className="flex items-center gap-3 text-slate-300">
                 <div className="w-6 h-6 rounded-full bg-brand-600/20 flex items-center justify-center">
@@ -123,6 +123,9 @@ export default function LoginPage() {
               Sign in
             </Button>
           </form>
+          <Link to="/" className="mt-5 block text-center text-sm font-medium text-indigo-300 hover:underline">
+            Inspect a public repository
+          </Link>
 
           <p className="mt-6 text-center text-sm text-slate-500">
             Don't have an account?{' '}

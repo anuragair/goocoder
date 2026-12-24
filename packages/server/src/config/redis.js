@@ -1,44 +1,41 @@
 import Redis from 'ioredis';
 import env from './env.js';
 
-let redis = null;
-let connectionFailed = false;
+const clients = new Map();
 
-const getRedis = () => {
-  // If no Redis URL configured, skip entirely
+const getRedis = (role = 'producer') => {
   if (!env.REDIS_URL) {
     return null;
   }
 
-  // If previous connection permanently failed, don't retry
-  if (connectionFailed) {
-    return null;
-  }
-
-  if (redis) return redis;
+  if (clients.has(role)) return clients.get(role);
 
   try {
-    redis = new Redis(env.REDIS_URL, {
-      maxRetriesPerRequest: null, // Required by BullMQ
+    const redis = new Redis(env.REDIS_URL, {
+      maxRetriesPerRequest: role === 'worker' ? null : 1,
       enableReadyCheck: false,
       retryStrategy(times) {
-        if (times > 3) {
-          connectionFailed = true;
-          return null; // Stop retrying
-        }
-        return Math.min(times * 100, 2000);
+        return Math.min(times * 500, 5000);
       },
       lazyConnect: true,
     });
 
     redis.on('connect', () => console.log('✅ Redis connected'));
-    redis.on('error', () => {}); // Suppress noisy errors
+    redis.on('error', (error) => console.error('Redis connection error:', error.message));
 
+    clients.set(role, redis);
     return redis;
-  } catch {
-    connectionFailed = true;
+  } catch (error) {
+    console.error('Redis initialization error:', error.message);
     return null;
   }
+};
+
+export const closeRedis = () => {
+  for (const redis of clients.values()) {
+    redis.disconnect();
+  }
+  clients.clear();
 };
 
 export default getRedis;

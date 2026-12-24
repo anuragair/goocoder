@@ -6,11 +6,17 @@
   "main": "src/index.js",
   "scripts": {
     "dev": "nodemon src/index.js",
+    "dev:worker": "nodemon src/worker.js",
     "start": "node src/index.js",
+    "worker": "node src/worker.js",
     "cli": "node src/cli.js"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",
+    "@lezer/javascript": "1.5.8",
+    "@lezer/python": "1.1.22",
+    "@libsql/client": "^0.18.0",
+    "@vercel/functions": "^4.0.8",
     "bcryptjs": "^2.4.3",
     "bullmq": "^5.20.0",
     "cors": "^2.8.5",
@@ -20,6 +26,7 @@
     "helmet": "^8.0.0",
     "ioredis": "^5.4.1",
     "jsonwebtoken": "^9.0.2",
+    "mingo": "^7.2.8",
     "mongoose": "^8.7.0",
     "morgan": "^1.10.0",
     "octokit": "^4.0.0",

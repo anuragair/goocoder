@@ -14,7 +14,6 @@ import {
   Code2,
   Zap,
   GitFork,
-  CheckCircle2,
   Loader2,
 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
@@ -26,78 +25,6 @@ const suggestedQueries = [
   { icon: Zap, text: 'Where is the API rate limiting configured?', category: 'Config' },
   { icon: Sparkles, text: 'What CI/CD pipeline is used?', category: 'DevOps' },
 ];
-
-function PipelineProgress() {
-  const [currentStep, setCurrentStep] = useState(0);
-
-  useEffect(() => {
-    const timers = [
-      setTimeout(() => setCurrentStep(1), 1800),
-      setTimeout(() => setCurrentStep(2), 3500),
-      setTimeout(() => setCurrentStep(3), 6000),
-    ];
-    return () => timers.forEach(clearTimeout);
-  }, []);
-
-  return (
-    <div className="space-y-3.5 text-xs text-slate-400">
-      <p className="font-semibold text-slate-300 flex items-center gap-2 mb-3">
-        <Loader2 className="w-4 h-4 animate-spin text-brand-400" />
-        Executing codebase RAG pipeline...
-      </p>
-      <div className="space-y-2 pl-4 border-l-2 border-surface-700/50">
-        {/* Step 1 */}
-        <div className="flex items-center gap-2.5">
-          {currentStep > 0 ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-          ) : (
-            <div className="w-2 h-2 rounded-full bg-brand-500 animate-ping shrink-0" style={{ animationDuration: '1.2s' }} />
-          )}
-          <span className={`transition-colors duration-200 ${currentStep > 0 ? 'text-slate-500 line-through' : 'text-slate-200 font-medium'}`}>
-            Generating query vector embedding
-          </span>
-        </div>
-        {/* Step 2 */}
-        <div className="flex items-center gap-2.5">
-          {currentStep > 1 ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-          ) : currentStep === 1 ? (
-            <div className="w-2 h-2 rounded-full bg-brand-500 animate-ping shrink-0" style={{ animationDuration: '1.2s' }} />
-          ) : (
-            <div className="w-2 h-2 rounded-full bg-surface-600 shrink-0" />
-          )}
-          <span className={`transition-colors duration-200 ${currentStep > 1 ? 'text-slate-500 line-through' : currentStep === 1 ? 'text-slate-200 font-medium' : 'text-slate-500'}`}>
-            Retrieving relevant code chunks from DB
-          </span>
-        </div>
-        {/* Step 3 */}
-        <div className="flex items-center gap-2.5">
-          {currentStep > 2 ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-          ) : currentStep === 2 ? (
-            <div className="w-2 h-2 rounded-full bg-brand-500 animate-ping shrink-0" style={{ animationDuration: '1.2s' }} />
-          ) : (
-            <div className="w-2 h-2 rounded-full bg-surface-600 shrink-0" />
-          )}
-          <span className={`transition-colors duration-200 ${currentStep > 2 ? 'text-slate-500 line-through' : currentStep === 2 ? 'text-slate-200 font-medium' : 'text-slate-500'}`}>
-            Ranking chunks using local vector similarity fallback
-          </span>
-        </div>
-        {/* Step 4 */}
-        <div className="flex items-center gap-2.5">
-          {currentStep === 3 ? (
-            <div className="w-2 h-2 rounded-full bg-brand-500 animate-ping shrink-0" style={{ animationDuration: '1.2s' }} />
-          ) : (
-            <div className="w-2 h-2 rounded-full bg-surface-600 shrink-0" />
-          )}
-          <span className={`transition-colors duration-200 ${currentStep === 3 ? 'text-slate-200 font-medium' : 'text-slate-500'}`}>
-            Synthesizing contextual explanation with LLM generator
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function ChatPage() {
   const [input, setInput] = useState('');
@@ -154,10 +81,10 @@ export default function ChatPage() {
 
       <div className="flex-1 flex flex-col overflow-hidden bg-surface-950">
         {/* Messages area */}
-        <div className="flex-1 overflow-y-auto px-8 py-6">
+        <div className="flex-1 overflow-y-auto px-4 md:px-8 py-6">
           {messages.length === 0 ? (
             /* Empty state */
-            <div className="h-full flex flex-col items-center justify-center max-w-2xl mx-auto">
+            <div className="min-h-full flex flex-col items-center justify-center max-w-2xl mx-auto">
               {/* Hero icon */}
               <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center mb-6 animate-pulse-glow">
                 <Brain className="w-10 h-10 text-white" />
@@ -166,8 +93,7 @@ export default function ChatPage() {
                 What would you like to know?
               </h2>
               <p className="text-sm text-slate-400 text-center mb-10 max-w-md">
-                Ask anything about your connected repositories. RepoBrain will search through
-                code, docs, and infrastructure to find the answer.
+                Search your indexed code and docs. Add a key in <a href="/settings" className="underline text-indigo-300">Settings</a> for AI explanations. Without a key, the hosted app returns matching source lines.
               </p>
 
               {/* Suggested queries */}
@@ -221,7 +147,7 @@ export default function ChatPage() {
                   >
                     {msg.role === 'assistant' ? (
                       <div className="prose prose-invert prose-sm max-w-none">
-                        <ReactMarkdown>{msg.content}</ReactMarkdown>
+                        <ReactMarkdown disallowedElements={["img", "a"]} unwrapDisallowed>{msg.content}</ReactMarkdown>
                       </div>
                     ) : (
                       <p className="text-sm leading-relaxed">{msg.content}</p>
@@ -237,9 +163,10 @@ export default function ChatPage() {
                             className="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-800/50 border border-surface-700/50"
                           >
                             <FileCode2 className="w-3.5 h-3.5 text-brand-400 shrink-0" />
-                            <span className="text-xs text-slate-300 truncate">
-                              {src.filePath}
-                            </span>
+                            <a className="text-xs text-indigo-300 truncate hover:underline"
+                              href={src.url} target="_blank" rel="noreferrer">
+                              {src.evidenceId} · {src.filePath} · L{src.linesStart}–{src.linesEnd} · {src.commit?.slice(0, 8)}
+                            </a>
                             {src.score && (
                               <Badge color="accent" className="ml-auto text-[10px]">
                                 {(src.score * 100).toFixed(0)}%
@@ -288,7 +215,7 @@ export default function ChatPage() {
                     <Brain className="w-4 h-4 text-white" />
                   </div>
                   <div className="glass rounded-2xl rounded-bl-md px-5 py-4 min-w-[280px]">
-                    <PipelineProgress />
+                    <span role="status" className="flex items-center gap-2 text-sm"><Loader2 size={16} className="animate-spin" />Searching the selected source…</span>
                   </div>
                 </div>
               )}
@@ -299,7 +226,7 @@ export default function ChatPage() {
         </div>
 
         {/* Input bar */}
-        <div className="border-t border-surface-800/50 px-8 py-4 bg-surface-900/40">
+        <div className="border-t border-surface-800/50 px-3 md:px-8 py-4 bg-surface-900/40">
           <div className="max-w-3xl mx-auto">
             {/* Repository Select Pills */}
             <div className="flex items-center gap-2 mb-3 overflow-x-auto pb-1.5 scrollbar-thin scrollbar-thumb-surface-700 scrollbar-track-transparent">
@@ -324,18 +251,18 @@ export default function ChatPage() {
                   key={repo._id}
                   type="button"
                   onClick={() => setSelectedRepo(repo._id)}
-                  disabled={repo.ingestionStatus !== 'completed'}
+                  disabled={!repo.active}
                   className={`
                     px-3 py-1 rounded-full text-xs font-medium border transition-all cursor-pointer shrink-0 flex items-center gap-1.5
                     ${selectedRepo === repo._id
                       ? 'bg-brand-500/10 border-brand-500/40 text-brand-400 font-semibold'
-                      : repo.ingestionStatus !== 'completed'
+                      : !repo.active
                       ? 'bg-surface-900 border-surface-800 text-slate-600 cursor-not-allowed opacity-50'
                       : 'bg-surface-800 border-surface-700 text-slate-400 hover:text-white hover:border-surface-600'
                     }
                   `}
                 >
-                  <span className={`w-1.5 h-1.5 rounded-full ${repo.ingestionStatus === 'completed' ? 'bg-emerald-500' : 'bg-yellow-500'}`} />
+                  <span className={`w-1.5 h-1.5 rounded-full ${repo.active ? 'bg-emerald-500' : 'bg-yellow-500'}`} />
                   {repo.name}
                 </button>
               ))}

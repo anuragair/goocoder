@@ -24,3 +24,23 @@ Thumbs.db
 
 # Docker
 docker-data/
+
+# Local workspace database
+.local/
+.vercel
+.env*
+
+!.env.example
+
+# Historical design material and local planning exports
+/output/
+/docs/archive/
+/docs/architecture/current-state.md
+/docs/architecture/proposed-architecture.md
+
+# Private key material and local browser sessions
+*.pem
+*.key
+*.p12
+*.pfx
+playwright/.auth/

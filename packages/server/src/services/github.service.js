@@ -1,90 +1,62 @@
 import { Octokit } from 'octokit';
-import env from '../config/env.js';
+
 
 class GitHubService {
   constructor(token = null) {
+    this.authenticated = Boolean(token);
     this.octokit = new Octokit({
-      auth: token || env.GITHUB_PAT,
+      auth: token || undefined,
     });
   }
 
-  /**
-   * Fetch the full file tree of a repository recursively
-   */
-  async getRepoTree(owner, repo, branch = 'main') {
-    try {
-      // First, get the branch to find the commit SHA
-      const { data: branchData } = await this.octokit.rest.repos.getBranch({
-        owner,
-        repo,
-        branch,
-      });
-
-      const treeSha = branchData.commit.sha;
-
-      // Get recursive tree
-      const { data: treeData } = await this.octokit.rest.git.getTree({
-        owner,
-        repo,
-        tree_sha: treeSha,
-        recursive: '1',
-      });
-
-      if (treeData.truncated) {
-        console.warn(`⚠️  Tree for ${owner}/${repo} was truncated. Large repo handling needed.`);
-      }
-
-      // Filter to only files (blobs), exclude directories
-      const files = treeData.tree.filter((item) => item.type === 'blob');
-
-      return {
-        files,
-        totalFiles: files.length,
-        truncated: treeData.truncated,
-        sha: treeSha,
-      };
-    } catch (error) {
-      if (error.status === 404) {
-        // Try 'master' branch as fallback
-        if (branch === 'main') {
-          return this.getRepoTree(owner, repo, 'master');
-        }
-        throw new Error(`Repository ${owner}/${repo} not found or branch '${branch}' does not exist.`);
-      }
-      throw error;
+  async getRepoTree(owner, repo, branch) {
+    const { data } = await this.octokit.rest.repos.getBranch({ owner, repo, branch });
+    const sha = data.commit.sha;
+    const tree_sha = data.commit.commit.tree.sha;
+    const git = this.octokit.rest.git;
+    const response = await git.getTree({ owner, repo, tree_sha, recursive: '1' });
+    if (!response.data.truncated) {
+      return { sha, files: response.data.tree.filter(item => item.type === 'blob') };
     }
+    const pending = [{ tree_sha, prefix: '' }];
+    const files = [];
+    let requests = 0;
+    while (pending.length) {
+      if (++requests > 200) throw new Error('Tree budget exceeded');
+      const dir = pending.pop();
+      const { data: tree } = await git.getTree({ owner, repo, tree_sha: dir.tree_sha });
+      if (tree.truncated) throw new Error('Incomplete file tree');
+      for (const item of tree.tree) {
+        const path = dir.prefix + item.path;
+        if (item.type === 'tree') pending.push({ tree_sha: item.sha, prefix: path + '/' });
+        if (item.type === 'blob') files.push({ ...item, path });
+      }
+    }
+    return { sha, files };
   }
 
-  /**
-   * Fetch the content of a single file (blob)
-   */
-  async getFileContent(owner, repo, fileSha) {
-    try {
-      const { data } = await this.octokit.rest.git.getBlob({
-        owner,
-        repo,
-        file_sha: fileSha,
+  async getFileContent(owner, repo, file_sha, commit, path) {
+    if (process.env.VERCEL === '1' && !this.authenticated && path && /^[a-f0-9]{40}$/.test(commit)) {
+      const resource = [owner, repo, commit, ...path.split('/')].map(encodeURIComponent).join('/');
+      const response = await fetch('https://raw.githubusercontent.com/' + resource, {
+        redirect: 'error', signal: AbortSignal.timeout(12000),
       });
-
-      // Decode base64 content
-      if (data.encoding === 'base64') {
-        return Buffer.from(data.content, 'base64').toString('utf-8');
-      }
-
-      return data.content;
-    } catch (error) {
-      console.error(`Failed to fetch blob ${fileSha}:`, error.message);
-      return null;
+      if (response.ok) return response.text();
     }
+    const { data } = await this.octokit.rest.git.getBlob({ owner, repo, file_sha });
+    return data.encoding === 'base64' ? Buffer.from(data.content, 'base64').toString('utf8') : data.content;
   }
 
   /**
    * Fetch repository metadata
    */
-  async getRepoInfo(owner, repo) {
-    const { data } = await this.octokit.rest.repos.get({ owner, repo });
+  async getRepoInfo(owner, repo, githubId) {
+    const { data } = githubId
+      ? await this.octokit.request('GET /repositories/{repository_id}', { repository_id: githubId })
+      : await this.octokit.rest.repos.get({ owner, repo });
 
     return {
+      id: data.id,
       name: data.name,
       fullName: data.full_name,
       description: data.description,

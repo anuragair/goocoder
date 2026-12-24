@@ -2,17 +2,20 @@
   "name": "repobrain",
   "version": "1.0.0",
   "private": true,
-  "description": "AI-powered developer onboarding platform",
+  "description": "Versioned GitHub documentation and client handovers",
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:worker --workspace=packages/server\" \"npm run dev:client\"",
     "dev:server": "npm run dev --workspace=packages/server",
     "dev:client": "npm run dev --workspace=packages/client",
     "build": "npm run build --workspace=packages/client",
     "start": "npm start --workspace=packages/server",
-    "cli": "npm run cli --workspace=packages/server"
+    "cli": "npm run cli --workspace=packages/server",
+    "test": "node --test packages/server/test-access.js packages/server/test-index.js packages/server/test-docs.js",
+    "test:sql": "TEST_SQL=true npm test",
+    "eval:offline": "node packages/server/evals/run.js"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"

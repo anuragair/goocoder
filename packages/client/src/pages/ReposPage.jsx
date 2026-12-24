@@ -1,3 +1,4 @@
+import { useAuth } from '../context/AuthContext.jsx';
 import { useState, useEffect } from 'react';
 import Header from '../components/layout/Header.jsx';
 import Button from '../components/ui/Button.jsx';
@@ -9,7 +10,7 @@ import {
   Plus,
   GitFork,
   Link2,
-  Key,
+  Github,
   RefreshCw,
   Trash2,
   ExternalLink,
@@ -30,24 +31,90 @@ const statusConfig = {
 };
 
 export default function ReposPage() {
+  const { user, canManage } = useAuth();
   const [repos, setRepos] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [showModal, setShowModal] = useState(false);
-  const [repoUrl, setRepoUrl] = useState('');
-  const [githubToken, setGithubToken] = useState('');
+  const [showModal, setShowModal] = useState(() => canManage && !!sessionStorage.getItem('connectRepo'));
+  const [repoUrl, setRepoUrl] = useState(() => sessionStorage.getItem('connectRepo') || '');
+  const [integration, setIntegration] = useState(null);
+  const [installation, setInstallation] = useState('');
+  const [available, setAvailable] = useState([]);
+  const [selected, setSelected] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
+  const github = '/integrations/github';
+
+  async function loadInstallations() {
+    const response = await api.get(github);
+    setIntegration(response.data);
+  }
+
   useEffect(() => {
+    sessionStorage.removeItem('connectRepo');
     fetchRepos();
-  }, []);
+    if (!canManage) return;
+    const params = new URLSearchParams(window.location.search);
+    async function initialize() {
+      if (params.has('code') || params.has('installation_id')) {
+        window.history.replaceState(null, '', '/repos');
+        await api.post(github + '/callback', {
+          code: params.get('code'), state: params.get('state'),
+          installationId: Number(params.get('installation_id')),
+        });
+        setShowModal(true);
+      }
+      await loadInstallations();
+    }
+    initialize().catch(err => setError(err.response?.data?.message || 'Could not verify GitHub installation.'));
+  }, [canManage]);
+
+  useEffect(() => {
+    if (!repos.some(repo => ['pending', 'in_progress'].includes(repo.ingestionStatus))) return;
+    const timer = setTimeout(fetchRepos, 5000);
+    return () => clearTimeout(timer);
+  }, [repos]);
+
+  useEffect(() => {
+    if (!installation) return;
+    const controller = new AbortController();
+    api.get(github + '/' + installation + '/repositories', { signal: controller.signal })
+      .then(response => setAvailable(response.data))
+      .catch(err => {
+        if (!controller.signal.aborted) setError(err.response?.data?.message || 'Could not load repositories.');
+      });
+    return () => controller.abort();
+  }, [installation]);
+
+  async function install() {
+    try {
+      const response = await api.post(github + '/start');
+      window.location.assign(response.data.url);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Unable to start GitHub authorization.');
+    }
+  }
+
+  async function unlink() {
+    if (!window.confirm('Disconnect this installation and remove its indexed repositories from the workspace?')) return;
+    try {
+      await api.delete(github + '/' + installation);
+      setInstallation('');
+      setAvailable([]);
+      setSelected('');
+      await loadInstallations();
+      await fetchRepos();
+    } catch {
+      setError('Could not disconnect installation.');
+    }
+  }
 
   const fetchRepos = async () => {
     try {
       const res = await api.get('/repos');
       setRepos(res.data.data.repos);
     } catch (err) {
-      console.error('Failed to fetch repos:', err);
+      setError('Unable to load repositories. Refresh and try again.');
     } finally {
       setLoading(false);
     }
@@ -59,10 +126,12 @@ export default function ReposPage() {
     setSubmitting(true);
 
     try {
-      await api.post('/repos', { repoUrl, githubToken: githubToken || undefined });
+      await api.post('/repos', installation
+        ? { installationId: Number(installation), githubId: Number(selected) }
+        : { repoUrl });
       setShowModal(false);
       setRepoUrl('');
-      setGithubToken('');
+      setSelected('');
       fetchRepos();
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to connect repository.');
@@ -76,7 +145,7 @@ export default function ReposPage() {
       await api.post(`/repos/${repoId}/sync`);
       fetchRepos();
     } catch (err) {
-      console.error('Sync failed:', err);
+      setError(err.response?.data?.message || 'Unable to sync. Try again.');
     }
   };
 
@@ -86,7 +155,7 @@ export default function ReposPage() {
       await api.delete(`/repos/${repoId}`);
       setRepos((prev) => prev.filter((r) => r._id !== repoId));
     } catch (err) {
-      console.error('Delete failed:', err);
+      setError(err.response?.data?.message || 'Unable to disconnect. Try again.');
     }
   };
 
@@ -94,15 +163,16 @@ export default function ReposPage() {
     <div className="min-h-screen">
       <Header title="Repositories" subtitle="Connect and manage your GitHub repositories" />
 
-      <div className="p-8 max-w-7xl">
+      <div className="p-4 md:p-8 max-w-7xl">
+        {error && !showModal && <p role="alert" className="text-red-300 mb-4">{error}</p>}
         {/* Action bar */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center flex-wrap gap-3 justify-between mb-6">
           <p className="text-sm text-slate-400">
             {repos.length} {repos.length === 1 ? 'repository' : 'repositories'} connected
           </p>
-          <Button icon={Plus} onClick={() => setShowModal(true)}>
+          {canManage && <Button icon={Plus} onClick={() => setShowModal(true)}>
             Connect Repository
-          </Button>
+          </Button>}
         </div>
 
         {loading ? (
@@ -111,7 +181,7 @@ export default function ReposPage() {
           </div>
         ) : repos.length === 0 ? (
           /* Empty state */
-          <div className="glass-card p-16 text-center">
+          <div className="glass-card p-5 md:p-16 text-center">
             <div className="w-16 h-16 rounded-2xl bg-surface-800 flex items-center justify-center mx-auto mb-5">
               <GitFork className="w-8 h-8 text-surface-500" />
             </div>
@@ -119,11 +189,11 @@ export default function ReposPage() {
               No repositories connected
             </h3>
             <p className="text-sm text-slate-400 mb-6 max-w-md mx-auto">
-              Connect your first GitHub repository to start building your AI knowledge base.
+              {canManage ? 'Connect your first GitHub repository.' : 'Ask your workspace owner for repository access.'}
             </p>
-            <Button icon={Plus} onClick={() => setShowModal(true)}>
+            {canManage && <Button icon={Plus} onClick={() => setShowModal(true)}>
               Connect your first repo
-            </Button>
+            </Button>}
           </div>
         ) : (
           /* Repo cards grid */
@@ -177,11 +247,29 @@ export default function ReposPage() {
                     </div>
                   )}
 
+                  {repo.active && (
+                    <details className="mb-4 text-xs text-slate-300">
+                      <summary className="cursor-pointer">
+                        {repo.active.branch} · <code>{repo.active.commit.slice(0, 9)}</code> · {repo.active.files} files
+                      </summary>
+                      <p className="my-2">{repo.active.reused} reused · {repo.active.skipped} skipped</p>
+                      {Object.entries(repo.ingestionProgress?.exclusions || {}).map(([reason, count]) =>
+                        <p key={reason}>{reason} · {count}</p>)}
+                      {repo.history.map(snapshot => (
+                        <a key={snapshot._id} className="block py-1 text-indigo-300 hover:underline"
+                          target="_blank" rel="noreferrer" href={repo.url + '/commit/' + snapshot.commit}>
+                          {snapshot.commit.slice(0, 9)} · {new Date(snapshot.publishedAt).toLocaleString()}
+                        </a>
+                      ))}
+                    </details>
+                  )}
+                  {repo.ingestionProgress?.errors?.length > 0 &&
+                    <p className="text-amber-300 mb-3 text-xs">{repo.ingestionProgress.errors[0]}</p>}
                   {/* Stats row */}
-                  <div className="flex items-center gap-4 text-xs text-slate-500 mb-4">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 mb-4">
                     <span className="flex items-center gap-1">
                       <Code2 className="w-3.5 h-3.5" />
-                      {repo.ingestionProgress?.totalChunks || 0} chunks
+                      {repo.active?.chunks || 0} chunks
                     </span>
                     {repo.lastSyncedAt && (
                       <span className="flex items-center gap-1">
@@ -191,16 +279,19 @@ export default function ReposPage() {
                     )}
                   </div>
 
+                  {repo.active && user.role !== 'viewer' && (
+                    <a href={'/documentation?repo=' + repo._id} className="block text-sm text-indigo-300 mb-4 hover:underline">Open documentation →</a>
+                  )}
                   {/* Actions */}
-                  <div className="flex items-center gap-2 pt-3 border-t border-surface-700/50">
-                    <Button
+                  <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-surface-700/50">
+                    {canManage && <Button
                       variant="ghost"
                       size="sm"
                       icon={RefreshCw}
                       onClick={() => handleSync(repo._id)}
                     >
                       Sync
-                    </Button>
+                    </Button>}
                     <a
                       href={repo.url}
                       target="_blank"
@@ -210,12 +301,13 @@ export default function ReposPage() {
                       <ExternalLink className="w-3.5 h-3.5" />
                       GitHub
                     </a>
-                    <button
+                    {canManage && <button
+                      aria-label={"Disconnect " + repo.fullName}
                       onClick={() => handleDelete(repo._id)}
-                      className="ml-auto p-1.5 rounded-lg text-slate-600 hover:text-red-400 hover:bg-red-500/10 transition-colors opacity-0 group-hover:opacity-100 cursor-pointer"
+                      className="ml-auto p-1.5 rounded-lg text-slate-600 hover:text-red-400 hover:bg-red-500/10 transition-colors opacity-80 group-hover:opacity-100 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
-                    </button>
+                    </button>}
                   </div>
                 </div>
               );
@@ -237,29 +329,42 @@ export default function ReposPage() {
         )}
 
         <form onSubmit={handleConnect} className="space-y-4">
-          <Input
-            id="repo-url"
-            label="GitHub Repository URL"
-            placeholder="https://github.com/owner/repo"
-            value={repoUrl}
-            onChange={(e) => setRepoUrl(e.target.value)}
-            icon={Link2}
-            required
-          />
-          <Input
-            id="github-token"
-            label="GitHub Token (optional for private repos)"
-            type="password"
-            placeholder="ghp_xxxxxxxxxxxx"
-            value={githubToken}
-            onChange={(e) => setGithubToken(e.target.value)}
-            icon={Key}
-          />
-          <p className="text-xs text-slate-500">
-            For public repos, no token is needed. For private repos, use a
-            fine-grained Personal Access Token with repository read access.
-          </p>
-
+          {user.role === 'owner' && integration?.configured && (
+            <Button type="button" variant="secondary" icon={Github} onClick={install}
+              disabled={!integration?.configured}>Install GitHub App</Button>
+          )}
+          {integration && !integration.configured && (
+            <p className="text-sm text-slate-400">Use a public GitHub repository and sync manually for new commits. The hosted version accepts up to 150 eligible files, 1.5 MB and 600 code chunks.</p>
+          )}
+          <select aria-label="Repository source" value={installation}
+            className="w-full rounded-xl bg-surface-800 p-3 text-sm"
+            onChange={event => {
+              setInstallation(event.target.value);
+              setSelected('');
+              setAvailable([]);
+              setError('');
+            }}>
+            <option value="">Public GitHub URL</option>
+            {integration?.installations.map(item =>
+              <option key={item._id} value={item._id}>GitHub App · {item.account}</option>)}
+          </select>
+          {installation ? (
+            <>
+              <select required aria-label="GitHub repository" value={selected}
+                className="w-full rounded-xl bg-surface-800 p-3 text-sm"
+                onChange={event => setSelected(event.target.value)}>
+                <option value="">Select an authorized repository</option>
+                {available.map(repo =>
+                  <option key={repo.id} value={repo.id}>{repo.name}{repo.private ? ' · Private' : ''}</option>)}
+              </select>
+              {user.role === 'owner' && (
+                <button type="button" className="text-red-300 text-sm" onClick={unlink}>Disconnect installation</button>
+              )}
+            </>
+          ) : (
+            <Input id="repo-url" label="Public repository URL" placeholder="https://github.com/owner/repo"
+              value={repoUrl} onChange={event => setRepoUrl(event.target.value)} icon={Link2} required />
+          )}
           <div className="flex justify-end gap-3 pt-2">
             <Button
               type="button"

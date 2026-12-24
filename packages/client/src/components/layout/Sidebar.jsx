@@ -3,9 +3,11 @@ import {
   LayoutDashboard,
   MessageSquareCode,
   GitFork,
+  Building2,
   Settings,
   LogOut,
   Brain,
+  BookOpen, PackageCheck,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -16,18 +18,21 @@ const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/chat', icon: MessageSquareCode, label: 'Ask RepoBrain' },
   { to: '/repos', icon: GitFork, label: 'Repositories' },
+  { to: '/documentation', icon: BookOpen, label: 'Documentation' },
+  { to: '/deliveries', icon: PackageCheck, label: 'Deliveries' },
+  { to: '/workspaces', icon: Building2, label: 'Workspaces' },
   { to: '/settings', icon: Settings, label: 'Settings' },
 ];
 
 export default function Sidebar() {
-  const [collapsed, setCollapsed] = useState(false);
-  const { user, logout } = useAuth();
+  const [collapsed, setCollapsed] = useState(() => window.innerWidth < 768);
+  const { user, logout, canManage } = useAuth();
   const location = useLocation();
 
   return (
     <aside
       className={`
-        fixed left-0 top-0 h-screen z-40
+        print:hidden fixed left-0 top-0 h-screen z-40
         glass flex flex-col
         transition-all duration-300 ease-out
         ${collapsed ? 'w-[72px]' : 'w-[260px]'}
@@ -48,9 +53,12 @@ export default function Sidebar() {
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 space-y-1">
         {navItems.map((item) => {
+          if (item.to === '/dashboard' && !canManage) return null;
+          if (['/chat', '/documentation'].includes(item.to) && user.role === 'viewer') return null;
           const isActive = location.pathname === item.to;
           return (
             <NavLink
+              aria-label={item.label}
               key={item.to}
               to={item.to}
               className={`
@@ -77,6 +85,7 @@ export default function Sidebar() {
 
       {/* Collapse toggle */}
       <button
+        aria-label="Toggle navigation"
         onClick={() => setCollapsed(!collapsed)}
         className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-surface-700 border border-surface-600 flex items-center justify-center text-slate-400 hover:text-white hover:bg-brand-600 transition-all duration-200 cursor-pointer"
       >

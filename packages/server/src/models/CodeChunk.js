@@ -14,6 +14,10 @@ const codeChunkSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
+    snapshotId: mongoose.Schema.Types.ObjectId,
+    commit: String,
+    blobSha: String,
+    contentHash: String,
     filePath: {
       type: String,
       required: true,
@@ -64,5 +68,6 @@ const codeChunkSchema = new mongoose.Schema(
 codeChunkSchema.index({ organizationId: 1, repositoryId: 1 });
 codeChunkSchema.index({ repositoryId: 1, filePath: 1 });
 
+codeChunkSchema.index({ snapshotId: 1, filePath: 1, blobSha: 1 });
 const CodeChunk = mongoose.model('CodeChunk', codeChunkSchema);
 export default CodeChunk;

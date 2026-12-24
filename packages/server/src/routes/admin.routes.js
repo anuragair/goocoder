@@ -1,13 +1,13 @@
 import { Router } from 'express';
-import authMiddleware from '../middleware/auth.js';
+import authMiddleware, { allow } from '../middleware/auth.js';
 import Repository from '../models/Repository.js';
-import CodeChunk from '../models/CodeChunk.js';
+
 import QueryLog from '../models/QueryLog.js';
-import User from '../models/User.js';
+
 
 const router = Router();
 
-router.use(authMiddleware);
+router.use(authMiddleware, allow('owner', 'admin'));
 
 /**
  * GET /api/admin/stats
@@ -19,13 +19,16 @@ router.get('/stats', async (req, res, next) => {
 
     const [repoCount, chunkCount, queryCount, recentQueries, members] = await Promise.all([
       Repository.countDocuments({ organizationId: orgId }),
-      CodeChunk.countDocuments({ organizationId: orgId }),
+      Repository.aggregate([
+        { $match: { organizationId: orgId } },
+        { $group: { _id: null, count: { $sum: '$active.chunks' } } },
+      ]).then(rows => rows[0]?.count || 0),
       QueryLog.countDocuments({ organizationId: orgId }),
-      QueryLog.find({ organizationId: orgId })
+      QueryLog.find({ organizationId: orgId, userId: req.userId }).select('userId query createdAt latencyMs')
         .sort({ createdAt: -1 })
         .limit(10)
         .populate('userId', 'name email avatar'),
-      User.countDocuments({ organizationId: orgId }),
+      req.workspace.members.length + 1,
     ]);
 
     // Queries this week

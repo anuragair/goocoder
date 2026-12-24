@@ -42,10 +42,11 @@ services:
     container_name: repobrain-server
     restart: unless-stopped
     ports:
-      - "5000:5000"
+      - "${API_HOST_PORT:-5000}:5000"
     env_file:
       - .env
     environment:
+      - PORT=5000
       - MONGODB_URI=mongodb://repobrain:repobrain_dev@mongo:27017/repobrain?authSource=admin
       - REDIS_URL=redis://redis:6379
     depends_on:
@@ -56,19 +57,40 @@ services:
     volumes:
       - ./packages/server/src:/app/src
 
+  # --- Repository Ingestion Worker ---
+  worker:
+    build:
+      context: ./packages/server
+      dockerfile: Dockerfile
+    container_name: repobrain-worker
+    restart: unless-stopped
+    command: ["npm", "run", "worker"]
+    env_file:
+      - .env
+    environment:
+      - MONGODB_URI=mongodb://repobrain:repobrain_dev@mongo:27017/repobrain?authSource=admin
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    volumes:
+      - ./packages/server/src:/app/src
+
   # --- React Client ---
   client:
     build:
       context: ./packages/client
       dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:${API_HOST_PORT:-5000}/api
     container_name: repobrain-client
     restart: unless-stopped
     ports:
-      - "5173:5173"
-    volumes:
-      - ./packages/client/src:/app/src
-    environment:
-      - VITE_API_URL=http://localhost:5000/api
+      - "5173:80"
 
 volumes:
   mongo-data:

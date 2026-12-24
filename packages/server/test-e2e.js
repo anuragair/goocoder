@@ -20,8 +20,6 @@ const mongod = await MongoMemoryServer.create();
 const mongoUri = mongod.getUri();
 
 process.env.MONGODB_URI = mongoUri;
-process.env.JWT_SECRET = 'test-secret-key-for-e2e';
-process.env.JWT_EXPIRES_IN = '1h';
 process.env.PORT = '5099'; // Avoid conflicts
 process.env.NODE_ENV = 'development';
 process.env.REDIS_URL = ''; // Disable Redis
@@ -102,11 +100,11 @@ try {
   test('Registration returns 201', status === 201);
   test('Response has success=true', data.success === true);
   test('Returns user object', !!data.data?.user);
-  test('Returns JWT token', !!data.data?.token);
+  test('Returns session token', !!data.data?.token);
   test('Returns organization', !!data.data?.organization);
   test('User name matches', data.data?.user?.name === 'Anurag Singh');
   test('User email matches', data.data?.user?.email === 'anurag@repobrain.test');
-  test('User role is admin', data.data?.user?.role === 'admin');
+  test('User role is owner', data.data?.user?.role === 'owner');
   test('Org name matches', data.data?.organization?.name === 'RepoBrain Engineering');
   test('Org plan is startup', data.data?.organization?.plan === 'startup');
   test('Password NOT in response', !data.data?.user?.password);
@@ -117,7 +115,6 @@ try {
 
   console.log('  📋 User ID:', userId);
   console.log('  📋 Org ID:', orgId);
-  console.log('  📋 Token:', authToken?.slice(0, 30) + '...');
 } catch (err) {
   test('Registration reachable', false, err.message);
 }
@@ -152,12 +149,11 @@ try {
   test('Login returns 200', status === 200);
   test('Response has success=true', data.success === true);
   test('Returns user object', !!data.data?.user);
-  test('Returns JWT token', !!data.data?.token);
+  test('Returns session token', !!data.data?.token);
   test('Token is different from register token', data.data?.token !== authToken);
 
   // Use the new login token
   authToken = data.data.token;
-  console.log('  📋 New token:', authToken?.slice(0, 30) + '...');
 } catch (err) {
   test('Login reachable', false, err.message);
 }

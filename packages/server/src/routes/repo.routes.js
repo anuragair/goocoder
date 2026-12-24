@@ -1,16 +1,27 @@
+import { runIndex } from '../services/hosted.js';
+import env from '../config/env.js';
 import { Router } from 'express';
-import { Queue } from 'bullmq';
-import authMiddleware from '../middleware/auth.js';
+import authMiddleware, { allow } from '../middleware/auth.js';
 import Repository from '../models/Repository.js';
-import Organization from '../models/Organization.js';
-import CodeChunk from '../models/CodeChunk.js';
-import IngestionService from '../services/ingestion.service.js';
-import getRedis from '../config/redis.js';
+import Installation from '../models/Installation.js';
+import { route, fail, validId, digest } from '../services/access.js';
+import { githubApp } from '../services/githubApp.js';
+import { disconnect, schedule } from '../services/revisions.js';
+
+
 
 const router = Router();
 
 // All repo routes require authentication
 router.use(authMiddleware);
+const manage = allow('owner', 'admin');
+router.param('id', (req, res, next, id) => {
+  if (!/^[a-f0-9]{24}$/i.test(id) ||
+      (req.repoFilter._id && !req.access.repositories.some(repo => repo.equals(id)))) {
+    return res.status(404).json({ message: 'Repository not found.' });
+  }
+  next();
+});
 
 /**
  * GET /api/repos
@@ -18,9 +29,10 @@ router.use(authMiddleware);
  */
 router.get('/', async (req, res, next) => {
   try {
-    const repos = await Repository.find({ organizationId: req.organizationId })
+    const repos = await Repository.find({ ...req.repoFilter, organizationId: req.organizationId })
       .sort({ updatedAt: -1 });
 
+    repos.forEach(runIndex);
     res.status(200).json({
       success: true,
       data: { repos, count: repos.length },
@@ -34,85 +46,37 @@ router.get('/', async (req, res, next) => {
  * POST /api/repos
  * Connect a new repository for ingestion
  */
-router.post('/', async (req, res, next) => {
-  try {
-    const { repoUrl, githubToken } = req.body;
-
-    if (!repoUrl) {
-      return res.status(400).json({
-        success: false,
-        message: 'Repository URL is required.',
-      });
-    }
-
-    // Parse GitHub URL: https://github.com/owner/repo
-    const urlMatch = repoUrl.match(/(?:https?:\/\/)(?:www\.)?github\.com\/([^/]+)\/([^/\s.]+)/);
-    if (!urlMatch) {
-      return res.status(400).json({
-        success: false,
-        message: 'Invalid GitHub repository URL.',
-      });
-    }
-
-    const [, owner, name] = urlMatch;
-    const cleanName = name.replace(/\.git$/, '');
-
-    // Check if repo already connected
-    const existing = await Repository.findOne({
-      organizationId: req.organizationId,
-      fullName: `${owner}/${cleanName}`,
-    });
-    if (existing) {
-      return res.status(409).json({
-        success: false,
-        message: 'Repository is already connected.',
-      });
-    }
-
-    // Optionally save org-level GitHub token
-    if (githubToken) {
-      await Organization.findByIdAndUpdate(req.organizationId, {
-        githubToken,
-      });
-    }
-
-    // Create repository record
-    const repo = await Repository.create({
-      organizationId: req.organizationId,
-      name: cleanName,
-      fullName: `${owner}/${cleanName}`,
-      owner,
-      url: repoUrl,
-      ingestionStatus: 'pending',
-    });
-
-    // Queue ingestion job
-    const redisConn = getRedis();
-    if (redisConn) {
-      try {
-        const queue = new Queue('repo-ingestion', { connection: redisConn });
-        await queue.add('ingest', { repositoryId: repo._id.toString() }, {
-          attempts: 3,
-          backoff: { type: 'exponential', delay: 5000 },
-        });
-      } catch (queueErr) {
-        console.warn('⚠️  BullMQ unavailable, running ingestion synchronously');
-        IngestionService.ingestRepository(repo._id).catch(console.error);
-      }
-    } else {
-      // No Redis — run sync (fire-and-forget)
-      console.log('📦 Running ingestion synchronously (no Redis)');
-      IngestionService.ingestRepository(repo._id).catch(console.error);
-    }
-
-    res.status(201).json({
-      success: true,
-      data: { repo },
-    });
-  } catch (error) {
-    next(error);
+router.post('/', manage, route(async (req, res) => {
+  const { installationId, repoUrl } = req.body;
+  const githubId = req.body.githubId ?? req.body.providerRepoId;
+  const organizationId = req.organizationId;
+  let fields;
+  if (installationId || githubId) {
+    if (!Number.isSafeInteger(installationId) || !Number.isSafeInteger(githubId) ||
+        !await Installation.exists({ _id: installationId, organizationId })) fail(404, 'Installation unavailable.');
+    const items = await githubApp.repositories(installationId);
+    const item = items.find(repository => repository.id === githubId);
+    if (!item || (item.private && process.env.ALLOW_PRIVATE_INDEXING !== 'true')) fail(403, 'Repository unavailable.');
+    fields = { installationId, githubId, owner: item.owner.login, name: item.name,
+      fullName: item.full_name, url: item.html_url, defaultBranch: item.default_branch };
+  } else {
+    if (req.body.githubToken) fail(400, 'Connect private repositories through the GitHub App.');
+    const match = typeof repoUrl === 'string' &&
+      /^https:\/\/(?:www\.)?github\.com\/([\w-]+)\/([\w.-]+?)(?:\.git)?\/?$/i.exec(repoUrl.trim());
+    if (!match || /^\.+$/.test(match[2])) fail(400, 'Invalid GitHub repository URL.');
+    const [, owner, name] = match;
+    fields = { owner, name, fullName: owner + '/' + name, url: repoUrl.trim() };
   }
-});
+  if (await Repository.exists({ organizationId, fullName: fields.fullName })) fail(409, 'Repository already connected.');
+  if (env.hosted && await Repository.countDocuments({ organizationId }) >= 5) fail(409, 'Disconnect a repository before adding another. Limit 5.');
+  const repo = await Repository.create({ organizationId, ...fields });
+  if (installationId && !await Installation.exists({ _id: installationId, organizationId })) {
+    await disconnect({ _id: repo.id });
+    fail(409, 'Installation disconnected.');
+  }
+  runIndex(repo);
+  res.status(201).json({ success: true, data: { repo, repositoryId: repo.id, runId: repo.runId } });
+}));
 
 /**
  * GET /api/repos/:id
@@ -133,7 +97,7 @@ router.get('/:id', async (req, res, next) => {
     }
 
     // Get chunk count
-    const chunkCount = await CodeChunk.countDocuments({ repositoryId: repo._id });
+    const chunkCount = repo.active?.chunks || 0;
 
     res.status(200).json({
       success: true,
@@ -148,80 +112,43 @@ router.get('/:id', async (req, res, next) => {
  * POST /api/repos/:id/sync
  * Trigger re-sync / re-ingestion of a repository
  */
-router.post('/:id/sync', async (req, res, next) => {
-  try {
-    const repo = await Repository.findOneAndUpdate(
-      { _id: req.params.id, organizationId: req.organizationId },
-      {
-        ingestionStatus: 'pending',
-        ingestionProgress: { totalFiles: 0, processedFiles: 0, totalChunks: 0, errors: [] },
-      },
-      { new: true }
-    );
+router.post('/:id/index-runs', manage, route(async (req, res) => {
+  const filter = { organizationId: req.organizationId, _id: req.params.id };
+  const key = req.get('Idempotency-Key');
+  if (Object.keys(req.body || {}).length) fail(400, 'Index runs use the default branch. Send an empty object.');
+  const delivery = key && 'request-' + digest(req.user.id + '/' + key);
+  const repo = await schedule(filter, delivery);
+  if (!repo) fail(404, 'Repository unavailable.');
+  runIndex(repo);
+  res.status(202).json({ data: { runId: repo.runId, repositoryId: repo.id } });
+}));
 
-    if (!repo) {
-      return res.status(404).json({
-        success: false,
-        message: 'Repository not found.',
-      });
-    }
+export const readRun = [authMiddleware, route(async (req, res) => {
+  const id = req.params.runId;
+  const repo = validId(id) && await Repository.findOne({
+    $or: [{ runId: id }, { 'receipts.runId': id }],
+    organizationId: req.organizationId, ...req.repoFilter,
+  });
+  if (!repo) fail(404, 'Run unavailable or superseded.');
+  if (!repo.runId.equals(id)) return res.json({ data: { runId: id, repositoryId: repo.id, phase: 'superseded' } });
+  res.json({ data: {
+    runId: repo.runId, repositoryId: repo.id, phase: repo.ingestionStatus,
+    attempts: repo.attempts || 0, progress: repo.ingestionProgress,
+    active: repo.active, retryable: repo.ingestionStatus === 'failed',
+  } });
+})];
 
-    // Queue re-ingestion
-    const redisConn = getRedis();
-    if (redisConn) {
-      try {
-        const queue = new Queue('repo-ingestion', { connection: redisConn });
-        await queue.add('ingest', { repositoryId: repo._id.toString() }, {
-          attempts: 3,
-          backoff: { type: 'exponential', delay: 5000 },
-        });
-      } catch (queueErr) {
-        console.warn('⚠️  BullMQ unavailable, running sync synchronously');
-        IngestionService.ingestRepository(repo._id).catch(console.error);
-      }
-    } else {
-      console.log('📦 Running sync ingestion synchronously (no Redis)');
-      IngestionService.ingestRepository(repo._id).catch(console.error);
-    }
+router.post('/:id/sync', manage, route(async (req, res) => {
+  const repo = await schedule({ _id: req.params.id, organizationId: req.organizationId });
+  if (!repo) fail(404, 'Repository unavailable.');
+  runIndex(repo);
+  res.json({ success: true, data: { repo }, message: 'Sync scheduled.' });
+}));
 
-    res.status(200).json({
-      success: true,
-      data: { repo },
-      message: 'Re-sync queued.',
-    });
-  } catch (error) {
-    next(error);
-  }
-});
-
-/**
- * DELETE /api/repos/:id
- * Remove a repository and its chunks
- */
-router.delete('/:id', async (req, res, next) => {
-  try {
-    const repo = await Repository.findOneAndDelete({
-      _id: req.params.id,
-      organizationId: req.organizationId,
-    });
-
-    if (!repo) {
-      return res.status(404).json({
-        success: false,
-        message: 'Repository not found.',
-      });
-    }
-
-    // Delete all chunks for this repo
-    await CodeChunk.deleteMany({ repositoryId: repo._id });
-
-    res.status(200).json({
-      success: true,
-      message: 'Repository and all associated data deleted.',
-    });
-  } catch (error) {
-    next(error);
-  }
-});
+router.delete('/:id', manage, route(async (req, res) => {
+  const removed = await disconnect({ _id: req.params.id, organizationId: req.organizationId });
+  if (!removed) fail(404, 'Repository unavailable.');
+  res.json({ success: true, message: 'Repository deleted.' });
+}));
 
 export default router;

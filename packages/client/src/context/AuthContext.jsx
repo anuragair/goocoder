@@ -1,84 +1,59 @@
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 import api from '../lib/api.js';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+  const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
+  const user = profile?.user;
 
-  // Check for existing session on mount
+  function update(data) {
+    if (data) api.defaults.headers.common['X-Workspace'] = data.organization._id;
+    else delete api.defaults.headers.common['X-Workspace'];
+    setProfile(data);
+    return data?.user;
+  }
+
   useEffect(() => {
-    const token = localStorage.getItem('repobrain_token');
-    const savedUser = localStorage.getItem('repobrain_user');
-
-    if (token && savedUser) {
-      try {
-        setUser(JSON.parse(savedUser));
-        // Verify token is still valid
-        api.get('/auth/me').then((res) => {
-          setUser(res.data.data.user);
-          localStorage.setItem('repobrain_user', JSON.stringify(res.data.data.user));
-        }).catch(() => {
-          logout();
-        });
-      } catch {
-        logout();
-      }
-    }
-    setLoading(false);
-  }, []);
-
-  const login = useCallback(async (email, password) => {
-    const res = await api.post('/auth/login', { email, password });
-    const { user: userData, token } = res.data.data;
-
-    localStorage.setItem('repobrain_token', token);
-    localStorage.setItem('repobrain_user', JSON.stringify(userData));
-    setUser(userData);
-
-    return userData;
-  }, []);
-
-  const register = useCallback(async (name, email, password, orgName) => {
-    const res = await api.post('/auth/register', { name, email, password, orgName });
-    const { user: userData, token } = res.data.data;
-
-    localStorage.setItem('repobrain_token', token);
-    localStorage.setItem('repobrain_user', JSON.stringify(userData));
-    setUser(userData);
-
-    return userData;
-  }, []);
-
-  const logout = useCallback(() => {
     localStorage.removeItem('repobrain_token');
     localStorage.removeItem('repobrain_user');
-    setUser(null);
+    const controller = new AbortController();
+    api.get('/auth/me', { signal: controller.signal })
+      .then(res => update(res.data.data))
+      .catch(() => {})
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
   }, []);
 
-  const value = {
-    user,
-    loading,
-    login,
-    register,
-    logout,
-    isAuthenticated: !!user,
-  };
+  async function authenticate(path, body) {
+    const res = await api.post(path, body);
+    return update(res.data.data);
+  }
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  async function logout() {
+    try {
+      await api.post('/auth/logout');
+      update(null);
+    } catch {
+      window.alert('Could not sign out. Reload and try again.');
+    }
+  }
+
+  const value = {
+    user, loading, logout, isAuthenticated: Boolean(user),
+    workspaces: profile?.workspaces || [],
+    canManage: ['owner', 'admin'].includes(user?.role),
+    login: (email, password) => authenticate('/auth/login', { email, password }),
+    register: (name, email, password, orgName) =>
+      authenticate('/auth/register', { name, email, password, orgName }),
+    workspaceAction: (action, body) => authenticate('/workspaces' + action, body),
+  };
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
+  return useContext(AuthContext);
 }
 
 export default AuthContext;

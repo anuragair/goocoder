@@ -38,7 +38,7 @@ export function useChat() {
       const errorMessage = {
         id: Date.now() + 1,
         role: 'assistant',
-        content: 'Sorry, an error occurred while processing your query. Please try again.',
+        content: error.response?.data?.message || 'Unable to answer. Please retry.',
         isError: true,
         timestamp: new Date().toISOString(),
       };

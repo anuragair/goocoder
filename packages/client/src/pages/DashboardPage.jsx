@@ -16,6 +16,7 @@ import api from '../lib/api.js';
 import { timeAgo, formatNumber } from '../lib/utils.js';
 
 export default function DashboardPage() {
+  const [failed, setFailed] = useState(false);
   const [stats, setStats] = useState(null);
   const [recentQueries, setRecentQueries] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -30,19 +31,14 @@ export default function DashboardPage() {
       setStats(res.data.data.stats);
       setRecentQueries(res.data.data.recentQueries || []);
     } catch (err) {
-      // Use zero-state defaults
-      setStats({
-        totalRepos: 0,
-        totalChunks: 0,
-        totalQueries: 0,
-        weeklyQueries: 0,
-        teamMembers: 1,
-      });
+      setFailed(true);
     } finally {
       setLoading(false);
     }
   };
 
+  if (failed) return <p role="alert" className="p-8">Unable to load your workspace. <button className="underline" onClick={() => location.reload()}>Retry</button></p>;
+  if (loading) return <p role="status" className="p-8">Loading workspace…</p>;
   const statCards = [
     {
       label: 'Repositories',
@@ -181,7 +177,7 @@ export default function DashboardPage() {
               {[
                 { to: '/chat', icon: MessageSquareCode, label: 'Ask a question', desc: 'Query your codebase' },
                 { to: '/repos', icon: GitFork, label: 'Add a repository', desc: 'Connect GitHub repos' },
-                { to: '/settings', icon: TrendingUp, label: 'Upgrade plan', desc: 'Unlock more features' },
+                { to: '/settings', icon: TrendingUp, label: 'AI providers', desc: 'Manage your own API keys' },
               ].map((action, i) => (
                 <Link
                   key={i}

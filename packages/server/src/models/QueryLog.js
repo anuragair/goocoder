@@ -25,6 +25,7 @@ const queryLogSchema = new mongoose.Schema(
     sources: [
       {
         chunkId: mongoose.Schema.Types.ObjectId,
+        commit: String, repositoryId: mongoose.Schema.Types.ObjectId, linesStart: Number, linesEnd: Number,
         filePath: String,
         name: String,
         score: Number,

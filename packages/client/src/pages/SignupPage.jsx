@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import Button from '../components/ui/Button.jsx';
 import Input from '../components/ui/Input.jsx';
@@ -13,7 +13,7 @@ export default function SignupPage() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { register } = useAuth();
-  const navigate = useNavigate();
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -27,7 +27,7 @@ export default function SignupPage() {
     setIsLoading(true);
     try {
       await register(name, email, password, orgName);
-      navigate('/dashboard');
+
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed. Please try again.');
     } finally {
@@ -49,9 +49,9 @@ export default function SignupPage() {
             <Brain className="w-8 h-8 text-white" />
           </div>
           <h1 className="text-5xl font-bold text-white leading-tight mb-4">
-            Onboard engineers
+            Hand over code
             <br />
-            <span className="gradient-text">10x faster.</span>
+            <span className="gradient-text">with evidence.</span>
           </h1>
           <p className="text-lg text-slate-400 leading-relaxed max-w-md">
             Stop answering the same questions. Let RepoBrain be your team's AI-powered code guide.
@@ -59,8 +59,8 @@ export default function SignupPage() {
 
           <div className="mt-10 space-y-4">
             {[
-              'Free plan — 5 repos, 100 queries/day',
-              'Set up in under 5 minutes',
+              'Versioned GitHub snapshots',
+              'Source citations and reviewer sign-off',
               'No credit card required',
             ].map((feat, i) => (
               <div key={i} className="flex items-center gap-3 text-slate-300">

@@ -52,7 +52,6 @@ console.log('║  🧪 RepoBrain FULL E2E Test — Real API Keys      ║');
 console.log('╠══════════════════════════════════════════════════╣');
 console.log(`║  Server:  ${BASE_URL.padEnd(39)}║`);
 console.log(`║  Gemini:  ${process.env.GEMINI_API_KEY ? '✅ Configured' : '❌ Missing  '}${''.padEnd(26)}║`);
-console.log(`║  GitHub:  ${process.env.GITHUB_PAT ? '✅ Configured' : '⏭️  Optional '}${''.padEnd(26)}║`);
 console.log('╚══════════════════════════════════════════════════╝\n');
 
 // ═══════════════════════════════════════════════
@@ -97,7 +96,6 @@ if (regRes.status === 201) {
 }
 
 test('Auth token obtained', !!authToken);
-console.log(`  🔑 Token: ${authToken?.slice(0, 25)}...`);
 console.log(`  👤 User: ${userId}`);
 console.log(`  🏢 Org: ${orgId}`);
 

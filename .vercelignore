@@ -1,0 +1,12 @@
+.env*
+.local
+**/.env*
+**/node_modules
+**/dist
+**/*.log
+output
+docs
+packages/server/test-*
+packages/server/evals
+packages/client/public/coffee.mjs
+packages/client/src/pages/HandoverDemoPage.jsx

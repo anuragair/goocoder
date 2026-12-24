@@ -2,12 +2,29 @@ import { GoogleGenAI } from '@google/genai';
 import OpenAI from 'openai';
 import env from '../config/env.js';
 
+// Local development baseline for testing retrieval without sending source to a provider.
+function localVector(text) {
+  const vector = Array(768).fill(0);
+  const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [text];
+  for (const word of words) {
+    let hash = 0;
+    for (const char of word) hash = Math.imul(31, hash) + char.codePointAt(0);
+    vector[(hash >>> 0) % vector.length]++;
+  }
+  return vector;
+}
+
 class EmbeddingService {
+  static get local() {
+    return env.hosted || (env.NODE_ENV !== 'production' && process.env.LOCAL_INDEX === 'true');
+  }
+
   static BATCH_SIZE = 100;
   static client = null;
   static openaiClient = null;
 
   static getDimensions() {
+    if (this.local) return 768;
     const provider = env.AI_PROVIDER || 'gemini';
     if (provider === 'openai') {
       const model = env.EMBEDDING_MODEL || 'text-embedding-3-small';
@@ -48,6 +65,7 @@ class EmbeddingService {
    * @param {'RETRIEVAL_DOCUMENT'|'RETRIEVAL_QUERY'} taskType
    */
   static async embedText(text, taskType = 'RETRIEVAL_DOCUMENT') {
+    if (this.local) return localVector(text);
     const provider = env.AI_PROVIDER || 'gemini';
     const ai = this.getClient();
 
@@ -63,9 +81,9 @@ class EmbeddingService {
       const result = await ai.models.embedContent({
         model,
         contents: text,
-        config: { taskType },
+        config: { taskType, outputDimensionality: this.getDimensions() },
       });
-      return result.embedding.values;
+      return (result.embeddings?.[0] ?? result.embedding).values;
     }
   }
 
@@ -74,6 +92,7 @@ class EmbeddingService {
    * Uses RETRIEVAL_DOCUMENT task type for indexing
    */
   static async embedBatch(texts) {
+    if (this.local) return texts.map(localVector);
     const provider = env.AI_PROVIDER || 'gemini';
     const ai = this.getClient();
     const allEmbeddings = [];
@@ -128,11 +147,11 @@ class EmbeddingService {
             const result = await ai.models.embedContent({
               model,
               contents: text,
-              config: { taskType: 'RETRIEVAL_DOCUMENT' },
+              config: { taskType: 'RETRIEVAL_DOCUMENT', outputDimensionality: dimensions },
             });
-            return result.embedding.values;
+            return (result.embeddings?.[0] ?? result.embedding).values;
           } catch (error) {
-            console.error(`Embedding failed for text (${text.slice(0, 50)}...):`, error.message);
+            console.error(`Embedding failed:`, error.message);
             return new Array(dimensions).fill(0);
           }
         })

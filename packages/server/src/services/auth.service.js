@@ -1,103 +1,45 @@
-import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import Organization from '../models/Organization.js';
-import env from '../config/env.js';
+import { fail } from './access.js';
 
-class AuthService {
-  /**
-   * Register a new user + auto-create their organization
-   */
-  static async register({ name, email, password, orgName }) {
-    // Check if user already exists
-    const existingUser = await User.findOne({ email });
-    if (existingUser) {
-      const error = new Error('User with this email already exists.');
-      error.statusCode = 409;
-      throw error;
-    }
-
-    // Create user
-    const user = await User.create({
-      name,
-      email,
-      password,
-      role: 'admin', // First user is org admin
-    });
-
-    // Create organization with user as owner
-    const org = await Organization.create({
-      name: orgName || `${name}'s Team`,
-      ownerId: user._id,
-    });
-
-    // Link user to organization
-    user.organizationId = org._id;
-    await user.save();
-
-    // Generate token
-    const token = this.generateToken(user._id);
-
-    return {
-      user: user.toJSON(),
-      organization: org,
-      token,
-    };
+export function credentials({ email, password }) {
+  if (typeof email !== 'string' || typeof password !== 'string' || !password || !email.trim()) {
+    fail(400, 'Email and password are required.');
   }
-
-  /**
-   * Login with email + password
-   */
-  static async login({ email, password }) {
-    // Find user with password field included
-    const user = await User.findOne({ email }).select('+password');
-    if (!user) {
-      const error = new Error('Invalid email or password.');
-      error.statusCode = 401;
-      throw error;
-    }
-
-    // Compare password
-    const isMatch = await user.comparePassword(password);
-    if (!isMatch) {
-      const error = new Error('Invalid email or password.');
-      error.statusCode = 401;
-      throw error;
-    }
-
-    // Update last login
-    user.lastLogin = new Date();
-    await user.save();
-
-    // Generate token
-    const token = this.generateToken(user._id);
-
-    return {
-      user: user.toJSON(),
-      token,
-    };
-  }
-
-  /**
-   * Get current user profile
-   */
-  static async getProfile(userId) {
-    const user = await User.findById(userId).populate('organizationId');
-    if (!user) {
-      const error = new Error('User not found.');
-      error.statusCode = 404;
-      throw error;
-    }
-    return user;
-  }
-
-  /**
-   * Generate JWT token
-   */
-  static generateToken(userId) {
-    return jwt.sign({ userId }, env.JWT_SECRET, {
-      expiresIn: env.JWT_EXPIRES_IN,
-    });
-  }
+  return { email: email.trim().toLowerCase(), password };
 }
 
-export default AuthService;
+export async function register(body) {
+  const { email, password } = credentials(body);
+  if (typeof body.name !== 'string' || !body.name.trim() || Buffer.byteLength(password) > 72) {
+    fail(400, 'Enter a name and a password of 8 characters to 72 bytes.');
+  }
+  const name = body.name.trim();
+  const user = new User({ name, email, password, role: 'admin' });
+  const workspace = new Organization({
+    name: body.orgName || name.slice(0, 90) + "'s Team", ownerId: user.id, accessInitialized: true,
+  });
+  await workspace.validate();
+  user.organizationId = workspace._id;
+  await user.save();
+  try {
+    await workspace.save();
+  } catch (error) {
+    await User.deleteOne({ _id: user.id });
+    throw error;
+  }
+  return { user, workspace };
+}
+
+export async function login(body) {
+  const { email, password } = credentials(body);
+  const user = await User.findOne({ email }).select('+password');
+  if (!user || !(await user.comparePassword(password))) fail(401, 'Invalid email or password.');
+  const workspace = await Organization.findOne({
+    _id: user.organizationId, $or: [{ ownerId: user.id }, { 'members.userId': user.id }],
+  }) || await Organization.findOne({ ownerId: user.id });
+  if (!workspace) fail(403, 'Contact your workspace owner to restore access.');
+  user.lastLogin = new Date();
+  await user.save();
+  return { user, workspace };
+}

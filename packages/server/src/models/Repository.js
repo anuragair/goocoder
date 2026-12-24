@@ -1,5 +1,10 @@
 import mongoose from 'mongoose';
 
+const snapshot = new mongoose.Schema({
+  commit: String, profile: String, branch: String, publishedAt: Date,
+  chunks: Number, files: Number, reused: Number, skipped: Number,
+});
+
 const repositorySchema = new mongoose.Schema(
   {
     organizationId: {
@@ -8,6 +13,20 @@ const repositorySchema = new mongoose.Schema(
       required: true,
       index: true,
     },
+    installationId: Number,
+    githubId: Number,
+    generation: { type: Number, default: 1 },
+    lease: { type: String, select: false },
+    runId: { type: mongoose.Schema.Types.ObjectId, default: () => new mongoose.Types.ObjectId() },
+    leaseUntil: Date,
+    attempts: Number,
+    nextAttempt: Date,
+    receipts: {
+      type: [{ key: String, runId: mongoose.Schema.Types.ObjectId }],
+      select: false,
+    },
+    active: snapshot,
+    history: [snapshot],
     name: {
       type: String,
       required: true,
@@ -44,6 +63,8 @@ const repositorySchema = new mongoose.Schema(
       processedFiles: { type: Number, default: 0 },
       totalChunks: { type: Number, default: 0 },
       errors: [String],
+      skipped: Number, reused: Number, commit: String,
+      exclusions: { type: Map, of: Number },
     },
     lastSyncedAt: {
       type: Date,
@@ -61,6 +82,11 @@ const repositorySchema = new mongoose.Schema(
 
 // Compound index for org + repo name uniqueness
 repositorySchema.index({ organizationId: 1, fullName: 1 }, { unique: true });
+
+repositorySchema.index({ organizationId: 1, githubId: 1 }, {
+  unique: true, partialFilterExpression: { githubId: { $type: 'number' } },
+});
+repositorySchema.index({ ingestionStatus: 1, nextAttempt: 1 });
 
 const Repository = mongoose.model('Repository', repositorySchema);
 export default Repository;

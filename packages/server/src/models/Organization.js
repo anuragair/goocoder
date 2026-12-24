@@ -19,6 +19,24 @@ const organizationSchema = new mongoose.Schema(
       ref: 'User',
       required: true,
     },
+    accessInitialized: Boolean,
+    members: [{
+      userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+      role: { type: String, enum: ['admin', 'member', 'viewer'], required: true },
+      repositories: [mongoose.Schema.Types.ObjectId],
+    }],
+    invites: [{
+      email: String,
+      digest: String,
+      role: { type: String, enum: ['admin', 'member', 'viewer'] },
+      expiresAt: Date,
+    }],
+    activity: [{
+      actor: mongoose.Schema.Types.ObjectId,
+      action: String,
+      target: String,
+      at: Date,
+    }],
     plan: {
       type: String,
       enum: ['startup', 'growth', 'enterprise'],
@@ -46,10 +64,13 @@ organizationSchema.pre('save', function (next) {
     this.slug = this.name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '');
+      .replace(/(^-|-$)/g, '') + '-' + this._id;
   }
   next();
 });
+
+organizationSchema.index({ 'members.userId': 1 });
+organizationSchema.index({ ownerId: 1 });
 
 const Organization = mongoose.model('Organization', organizationSchema);
 export default Organization;

@@ -13,23 +13,23 @@ import IngestionService from '../services/ingestion.service.js';
 let worker = null;
 
 export function startIngestionWorker() {
-  const connection = getRedis();
+  const connection = getRedis('worker');
 
   if (!connection) {
-    console.warn('⚠️  Ingestion worker not started — Redis unavailable');
-    return null;
+    throw new Error('REDIS_URL is required to start the ingestion worker.');
   }
 
   worker = new Worker(
     'repo-ingestion',
     async (job) => {
-      const { repositoryId } = job.data;
+      const { repositoryId, generation } = job.data;
+      if (!generation) return { superseded: true };
       console.log(`🔧 Worker processing job ${job.id} for repo ${repositoryId}`);
 
       try {
         await job.updateProgress(0);
 
-        const result = await IngestionService.ingestRepository(repositoryId);
+        const result = await IngestionService.ingestRepository(repositoryId, generation);
 
         await job.updateProgress(100);
         console.log(`✅ Worker completed job ${job.id}: ${result.totalChunks} chunks`);
@@ -67,9 +67,10 @@ export function startIngestionWorker() {
   return worker;
 }
 
-export function stopIngestionWorker() {
+export async function stopIngestionWorker() {
   if (worker) {
-    worker.close();
+    await worker.close();
+    worker = null;
     console.log('🔧 Ingestion worker stopped');
   }
 }

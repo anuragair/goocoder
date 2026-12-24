@@ -2,25 +2,27 @@ import dotenv from 'dotenv';
 dotenv.config({ path: '../../.env' });
 
 const env = {
+  hosted: process.env.VERCEL === '1' && Boolean(process.env.TURSO_DATABASE_URL),
   PORT: process.env.PORT || 5000,
   NODE_ENV: process.env.NODE_ENV || 'development',
   MONGODB_URI: process.env.MONGODB_URI || 'mongodb://localhost:27017/repobrain',
-  JWT_SECRET: process.env.JWT_SECRET || 'dev-secret-change-in-production',
-  JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '7d',
   AI_PROVIDER: process.env.AI_PROVIDER || 'gemini',
   GEMINI_API_KEY: process.env.GEMINI_API_KEY || '',
   OPENAI_API_KEY: process.env.OPENAI_API_KEY || '',
   LLM_MODEL: process.env.LLM_MODEL || '',
   EMBEDDING_MODEL: process.env.EMBEDDING_MODEL || '',
-  GITHUB_PAT: process.env.GITHUB_PAT || '',
   REDIS_URL: process.env.REDIS_URL || '',
 };
 
+if (!['gemini', 'openai'].includes(env.AI_PROVIDER)) {
+  throw new Error(`Unsupported AI_PROVIDER: ${env.AI_PROVIDER}`);
+}
+
 // Validate critical vars in production
-if (env.NODE_ENV === 'production') {
-  const required = ['MONGODB_URI', 'JWT_SECRET'];
+if (env.NODE_ENV === 'production' && !env.hosted) {
+  const required = ['MONGODB_URI', 'REDIS_URL'];
   for (const key of required) {
-    if (!env[key]) {
+    if (!process.env[key]) {
       throw new Error(`Missing required environment variable: ${key}`);
     }
   }

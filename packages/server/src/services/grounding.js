@@ -1,5 +1,6 @@
 import { GoogleGenAI } from '@google/genai';
 import OpenAI from 'openai';
+import { setTimeout as delay } from 'node:timers/promises';
 import env from '../config/env.js';
 import { digest, fail } from './access.js';
 import { providers } from './providers.js';
@@ -133,14 +134,23 @@ export async function generate(query, evidence, guard, config = manifest(), invo
   if (!sources.length || config.provider === 'local') {
     draft = extract(query, evidence);
   } else {
-    for (let attempt = 0; attempt < 2; attempt++) {
+    let repair = false;
+    let overloadRetries = 0;
+    while (!draft) {
       await guard();
       attempts++;
-      const system = instructions + (attempt ? ' Repair the schema and use only the listed evidence IDs.' : '');
+      const system = instructions + (repair ? ' Repair the schema and use only the listed evidence IDs.' : '');
       let output;
       try {
         output = await invoke(system, { query, sources }, config, key);
-      } catch {
+      } catch (error) {
+        // A transient overload should not discard completed sections or consume a schema repair.
+        if (config.provider === 'gemini' && error?.status === 503) {
+          if (overloadRetries >= 2) fail(503, 'Gemini is temporarily unavailable. Try again later.');
+          await delay(1000 * 2 ** overloadRetries);
+          overloadRetries++;
+          continue;
+        }
         fail(503, 'Model unavailable. Check provider settings or retry later.');
       }
       tokens += output.tokens || 0;
@@ -151,10 +161,11 @@ export async function generate(query, evidence, guard, config = manifest(), invo
           break;
         }
       } catch {
-        // The second attempt uses the same bounded, authorized evidence.
+        // Invalid JSON uses the same repair path as invalid citations.
       }
+      if (repair) fail(502, 'Model returned invalid citations or formatting after repair.');
+      repair = true;
     }
-    if (!draft) fail(502, 'Model returned invalid citations or formatting after repair.');
   }
   await guard();
   const used = new Set(draft.claims.flatMap(claim => claim.evidenceIds));

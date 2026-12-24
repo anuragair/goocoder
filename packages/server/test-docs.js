@@ -50,6 +50,37 @@ test('citation repair, fail closed and abstention', async () => {
   assert.equal((await generate('unknown', [], guard, config)).claims.length, 0);
 });
 
+test('Gemini overload retries recheck access and preserve the citation repair', async () => {
+  const evidence = [{ id: 'E1', metadata: { linesStart: 1, linesEnd: 1 }, content: 'Start here' }];
+  const config = { provider: 'gemini' };
+  let checks = 0;
+  const prompts = [];
+  const result = await generate('setup', evidence, async () => { checks++; }, config, async system => {
+    prompts.push(system);
+    assert.equal(checks, prompts.length);
+    if (prompts.length === 1) throw Object.assign(new Error(), { status: 503 });
+    const reference = prompts.length === 2 ? 'missing' : 'E1';
+    return { text: JSON.stringify({ claims: [{ text: 'Start here', evidenceIds: [reference] }], questions: [] }), tokens: 10 };
+  });
+  assert.equal(prompts[0], prompts[1]);
+  assert.notEqual(prompts[1], prompts[2]);
+  assert.equal(result.attempts, 3);
+  assert.equal(result.tokens, 20);
+  assert.equal(checks, 4);
+});
+
+test('Gemini stops after two overload retries and does not retry credentials or quota', async () => {
+  const evidence = [{ id: 'E1', metadata: { linesStart: 1, linesEnd: 1 }, content: 'Start here' }];
+  for (const status of [401, 403, 429, 503]) {
+    let calls = 0;
+    await assert.rejects(generate('setup', evidence, async () => {}, { provider: 'gemini' }, async () => {
+      calls++;
+      throw Object.assign(new Error('private provider detail'), { status });
+    }), error => error.statusCode === 503 && !error.message.includes('private provider detail'));
+    assert.equal(calls, status === 503 ? 3 : 1);
+  }
+});
+
 test('personal credentials, snapshot drafts, access and review concurrency', async t => {
   process.env.LOCAL_INDEX = 'true';
   process.env.PROVIDER_ENCRYPTION_KEY = randomBytes(32).toString('hex');

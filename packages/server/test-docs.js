@@ -9,9 +9,9 @@ import { profile } from './src/services/ingestion.service.js';
 import Repository from './src/models/Repository.js';
 import CodeChunk from './src/models/CodeChunk.js';
 import Embedding from './src/services/embedding.service.js';
-import { processDraft } from './src/services/documentation.js';
+import { processDraft, topics } from './src/services/documentation.js';
 import { personalProvider } from './src/services/providers.js';
-import { generate, manifest } from './src/services/grounding.js';
+import { generate, lexicalRank, manifest } from './src/services/grounding.js';
 import env from './src/config/env.js';
 
 test('Gemini uses Flash-Lite by default and respects server and personal overrides', t => {
@@ -24,6 +24,16 @@ test('Gemini uses Flash-Lite by default and respects server and personal overrid
   env.hosted = true;
   assert.equal(manifest().provider, 'local');
   assert.equal(manifest({ provider: 'gemini', model: 'personal-override' }).model, 'personal-override');
+});
+
+test('setup retrieval includes runtime declarations alongside CI versions', () => {
+  const [, , query] = topics.find(([key]) => key === 'setup');
+  const sources = [
+    { filePath: 'package.json', content: '{"engines":{"node":">=20"}}' },
+    { filePath: '.github/workflows/ci.yml', content: 'matrix: { node: [20, 22, 24] }' },
+  ];
+  const matches = lexicalRank(query, sources);
+  assert.deepEqual(matches.map(item => item.filePath).sort(), sources.map(item => item.filePath).sort());
 });
 
 test('citation repair, fail closed and abstention', async () => {

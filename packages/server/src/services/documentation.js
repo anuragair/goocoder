@@ -10,7 +10,11 @@ import QueryService from './query.service.js';
 
 export const topics = [
   ['architecture', 'System architecture', 'Explain entry points, server, API, database, worker, dependencies and how components communicate.'],
-  ['setup', 'Local setup', 'List prerequisites, install, configuration variable names, npm scripts, development startup and test steps.'],
+  ['setup', 'Local setup', [
+    'List prerequisites, install, configuration variable names, npm scripts, development startup and test steps.',
+    'Cite declared runtime requirements from project metadata such as package.json engines or pyproject.toml requires-python.',
+    'Preserve version ranges. Describe CI matrix versions only as tested versions.',
+  ].join(' ')],
   ['deployment', 'Deployment and rollback', 'Describe Dockerfile, compose, production build, deploy, health checks and rollback instructions.'],
   ['workflow', 'Primary user workflow', 'Follow the main user action from UI form through route and service to persistence.'],
   ['secondary', 'Background or secondary workflow', 'Trace a different workflow such as queue, worker, webhook, notifications or authentication.'],

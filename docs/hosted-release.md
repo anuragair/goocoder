@@ -26,7 +26,11 @@ A signed-out Chrome session inspected the real [p-limit revision](https://github
 
 An isolated second account joined as a viewer. The API denied access to the internal draft. A mobile-sized browser acknowledged a setup exception, accepted the shared copy and downloaded the JSON receipt. The exported sections excluded the internal notes. Both test accounts and their workspace records were removed. These were release checks, not customer usage statistics.
 
-The automated suite passed on MongoDB and libSQL. Provider adapter tests simulate provider responses. No real model key was supplied for a paid generation run. Live model quality, private GitHub App access, full database disaster recovery, sustained load and commercial customer onboarding remain outside the verified scope.
+The automated suite passed on MongoDB and libSQL. Provider adapter tests simulate provider responses. A separate production browser run with a personal Gemini key used `gemini-3.1-flash-lite` on the same p-limit revision. It generated all six sections in 35.4 seconds, with 23 claims, 33 citations and 11 open questions. The deployment section asked for missing evidence. All citation links and excerpts matched the pinned source. The browser also exported the draft to PDF, saved a review note, reloaded it and reopened the review.
+
+Review caught a distinction that link checks miss. The first draft treated the [CI matrix](https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/.github/workflows/main.yml) as a runtime requirement. The [package manifest](https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/package.json) declares Node.js `>=20`. The setup query now retrieves runtime declarations and asks the model to report CI versions separately. Check these distinctions during review.
+
+This single repository check leaves broader model quality, private GitHub App access, full database disaster recovery, sustained load and commercial customer onboarding outside the verified scope.
 
 ## Résumé wording
 
